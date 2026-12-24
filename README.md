@@ -14,6 +14,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 - `ma/`, `ma-fr/`, `fr/`, `en/`, `tr/`, `de/`, `ar/`: short links with their own link preview (`assets/share/`) that open the page in that language. Use these in posts and ads. `ma/` and `ma-fr/` always show the Moroccan look. Their titles repeat `locales.json`, so change both.
 - `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
 - `site.js`: screenshots, full-size view and the GitHub Releases lookup behind the download button.
+- `tester.js`: the "I want to test" form (full name, Google account email, consent). It opens the visitor's email app until a Google Form is set at the top of the file. It promises testers who stay 14 days that Roomly, Plus included, stays free for them for life (`testerGift`), so keep a record of who they are. It is hidden once a public APK exists.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
 - `privacy.html`, `delete-account.html`: legal pages, in English.
 - `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.
@@ -25,7 +26,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 
 Zellige, the gas bottle, the teapot and Moroccan examples are for Morocco only. A visitor gets them when the clock is set to Morocco, the browser lists a Moroccan region, the language is Darija, or the link says `?country=ma`. Darija is the default, so the plain address always opens with this look. Everyone else gets the general look with the same logo, colors and font. Put new Moroccan art in `.only-morocco` with an `.only-general` partner.
 
-No desktop section or desktop download is included. There is no waitlist or email collection.
+No desktop section or desktop download is included. The only personal details the website asks for are the tester form's name and email.
 
 ## Privacy and beta scope
 
