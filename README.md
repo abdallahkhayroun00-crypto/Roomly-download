@@ -1,6 +1,8 @@
 # Roomly for Android
 
-Public GitHub Pages website: https://abdallahkhayroun00-crypto.github.io/Roomly-download/
+Public website: https://heyroomly.com/
+
+GitHub Pages serves it. The `CNAME` file holds the domain, so do not delete or rename it. The old address, https://abdallahkhayroun00-crypto.github.io/Roomly-download/, redirects here. Printed QR codes open `ma/` and `ma-fr/` through it, so keep those folders and the repository name.
 
 The app is currently an Android private beta. Invited testers receive the APK from the organizer; this repository has no public APK release yet. The website only offers a download when an APK is actually present in this repository's GitHub Releases. If the lookup fails, the email contact stays available.
 
