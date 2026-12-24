@@ -1,98 +1,97 @@
 (() => {
   'use strict';
-  const languages = ['en', 'fr', 'tr', 'de', 'ar'];
-  const selector = document.getElementById('language');
+  const i18n = RoomlyI18n;
   const dialog = document.getElementById('screen-dialog');
+  const dialogTitle = document.getElementById('dialog-title');
+  const dialogImage = document.getElementById('dialog-image');
   const apkLink = document.getElementById('apk-link');
   const apkLabel = document.getElementById('apk-label');
+  const releaseLink = document.getElementById('release-link');
   const status = document.getElementById('release-status');
-  const params = new URLSearchParams(location.search);
-  let language = languages.includes(params.get('lang')) ? params.get('lang') : 'en';
-  let locales = null;
-  let release = null;
-  let releaseState = 'privateStatus';
-  let activeScreen = null;
+  // Darija copies, for a visitor whose translations did not load.
   const fallback = {
-    request: 'Ask the organizer for the APK', downloadReady: 'Download Android APK',
-    privateStatus: 'The beta APK is shared directly with invited testers. A public APK has not been published here yet.',
-    available: 'An Android APK is available from the official release.',
-    releaseError: 'Public download availability could not be checked. Invited testers can still ask the organizer for the APK.',
-    zoom: 'View full screenshot'
+    request: apkLabel.textContent,
+    downloadReady: 'تيليشارجي التطبيق (APK)',
+    privateStatus: 'مازال ما كاين تيليشارجمون للجميع هنا. لي معروض للتجربة كيوصلو التطبيق منّا مباشرة.',
+    available: 'النسخة الرسمية واجدة. برك وتيليشارجيها.',
+    releaseError: 'ما قدرناش نتأكدو دابا واش كاينة نسخة واجدة. جرّب من بعد ولا صيفط لينا إيميل.',
+    checking: status.textContent,
   };
-  function copy(key) { return locales?.[language]?.[key] || fallback[key] || key; }
-  function render() {
-    const effective = locales ? language : 'en';
-    document.documentElement.lang = effective;
-    document.documentElement.dir = effective === 'ar' ? 'rtl' : 'ltr';
-    selector.value = effective;
-    document.querySelectorAll('[data-i18n]').forEach(node => {
-      const value = locales?.[effective]?.[node.dataset.i18n];
-      if (value) node.textContent = value;
-    });
-    document.querySelectorAll('[data-screen]').forEach(link => {
-      const title = locales?.[effective]?.[link.dataset.screen] || link.dataset.screen;
-      link.setAttribute('aria-label', `${copy('zoom')}: ${title}`);
-      link.querySelector('img').alt = `Roomly — ${title}`;
-    });
-    document.querySelectorAll('.share-link').forEach(link => {
-      link.href = `./share.html?lang=${effective}`;
-    });
-    apkLabel.textContent = copy(release ? 'downloadReady' : 'request');
-    status.textContent = copy(releaseState);
-    if (activeScreen) document.getElementById('dialog-title').textContent = copy(activeScreen);
+  let releaseState = 'checking';
+  let activeScreen = null;
+
+  const copy = key => i18n.text(key) || fallback[key];
+  // Turkish and German screens always show a home in their own country.
+  const screenSet = () => {
+    const local = RoomlyVisitor.moroccan && ['ar', 'fr', 'en'].includes(i18n.language);
+    return local ? `${i18n.language}-ma` : i18n.language;
+  };
+  const screenUrl = key => `./assets/screens/${screenSet()}/${key}.webp`;
+
+  // Keeps a forced ?country= when moving to the share page.
+  function shareUrl() {
+    const query = new URLSearchParams(location.search);
+    query.set('lang', i18n.language);
+    return `./share.html?${query}`;
   }
-  selector.addEventListener('change', () => {
-    if (!languages.includes(selector.value) || !locales) return;
-    language = selector.value;
-    const url = new URL(location.href);
-    url.searchParams.set('lang', language);
-    history.replaceState(null, '', url);
-    render();
+
+  function renderRelease() {
+    apkLabel.textContent = copy(releaseState === 'available' ? 'downloadReady' : 'request');
+    status.textContent = copy(releaseState);
+    // Nothing to browse while there is no published version.
+    releaseLink.hidden = releaseState === 'privateStatus';
+  }
+  function showScreen(link) {
+    activeScreen = link;
+    dialogTitle.textContent = link.querySelector('h3').textContent;
+    dialogImage.src = link.href;
+    dialogImage.alt = link.querySelector('img').alt;
+  }
+
+  i18n.onRender(() => {
+    document.title = i18n.text('title');
+    document.querySelector('meta[name="description"]').content = i18n.text('description');
+    document.querySelectorAll('[data-screen]').forEach(link => {
+      const title = i18n.text(link.dataset.screen);
+      const image = link.querySelector('img');
+      link.href = screenUrl(link.dataset.screen);
+      link.setAttribute('aria-label', `${i18n.text('zoom')}: ${title}`);
+      image.src = screenUrl(link.dataset.screen);
+      image.alt = `Roomly, ${title}`;
+    });
+    const hero = document.querySelector('[data-hero-screen]');
+    hero.src = screenUrl('home');
+    hero.alt = `Roomly, ${i18n.text('home')}`;
+    document.querySelector('.share-link').href = shareUrl();
+    if (activeScreen) showScreen(activeScreen);
+    renderRelease();
   });
+
   document.querySelectorAll('[data-screen]').forEach(link => {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || typeof dialog.showModal !== 'function') return;
       event.preventDefault();
-      activeScreen = link.dataset.screen;
-      document.getElementById('dialog-title').textContent = copy(activeScreen);
-      const img = document.getElementById('dialog-image');
-      img.src = link.href;
-      img.alt = link.querySelector('img').alt;
-      dialog.setAttribute('aria-labelledby', 'dialog-title');
+      showScreen(link);
       dialog.showModal();
     });
   });
-  dialog.addEventListener('close', () => { activeScreen = null; });
-  dialog.addEventListener('click', event => {
-    const rect = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+  dialog.addEventListener('close', () => {
+    activeScreen?.focus();
+    activeScreen = null;
   });
-  async function getJson(url) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    try {
-      const response = await fetch(url, {signal: controller.signal, headers: {'Accept': 'application/json'}});
-      if (!response.ok) throw new Error('Request failed');
-      return await response.json();
-    } finally { clearTimeout(timeout); }
-  }
-  render();
-  getJson('./locales.json').then(data => {
-    if (!languages.every(lang => data[lang] && typeof data[lang].hero1 === 'string')) throw new Error('Invalid translations');
-    locales = data;
-    render();
-  }).catch(() => { selector.disabled = true; });
-  getJson('https://api.github.com/repos/abdallahkhayroun00-crypto/Roomly-download/releases?per_page=30').then(releases => {
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // The button becomes a download only when this repository really has a published APK.
+  const apkUrl = /^https:\/\/github\.com\/abdallahkhayroun00-crypto\/Roomly-download\/releases\/download\//i;
+  i18n.getJson('https://api.github.com/repos/abdallahkhayroun00-crypto/Roomly-download/releases?per_page=30').then(releases => {
     if (!Array.isArray(releases)) throw new Error('Unexpected releases');
-    for (const item of releases) {
-      if (item.draft || !Array.isArray(item.assets)) continue;
-      const asset = item.assets.find(asset => /\.apk$/i.test(asset.name || '') && typeof asset.browser_download_url === 'string' && /^https:\/\/github\.com\/abdallahkhayroun00-crypto\/Roomly-download\/releases\/download\//.test(asset.browser_download_url));
-      if (asset) { release = asset; break; }
-    }
-    if (release) {
-      apkLink.href = release.browser_download_url;
-      releaseState = 'available';
-    }
-    render();
-  }).catch(() => { releaseState = 'releaseError'; render(); });
+    const asset = releases
+      .filter(item => !item.draft && Array.isArray(item.assets))
+      .flatMap(item => item.assets)
+      .find(item => /\.apk$/i.test(item.name || '') && apkUrl.test(item.browser_download_url || ''));
+    if (asset) apkLink.href = asset.browser_download_url;
+    releaseState = asset ? 'available' : 'privateStatus';
+  }).catch(() => { releaseState = 'releaseError'; }).finally(renderRelease);
 })();

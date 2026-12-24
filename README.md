@@ -2,22 +2,35 @@
 
 Public GitHub Pages website: https://abdallahkhayroun00-crypto.github.io/Roomly-download/
 
-The app is currently an Android private beta. Invited testers receive the APK from the organizer; this repository has no public APK release yet. The website only offers a public APK when one is actually present in this repository’s GitHub Releases. Release lookup failures keep the organizer contact available.
+The app is currently an Android private beta. Invited testers receive the APK from the organizer; this repository has no public APK release yet. The website only offers a download when an APK is actually present in this repository's GitHub Releases. If the lookup fails, the email contact stays available.
 
 ## Website
 
-- `index.html`, `site.css`, `site.js`: Android landing page, real screenshot gallery, installation guide, FAQ, private-beta limitations, privacy overview and feedback.
-- `locales.json`: complete English, French, Turkish, German and Arabic website translations. Arabic uses RTL; the app screenshots remain in their captured English language.
-- `share.html`: share the public website link only, preserving the chosen language.
-- `assets/screenshots/`: unmodified PNG screenshots from the successful Android visual audit, run 37202441501, commit 3e2ec19f7f60509c77691b1973d6bf45bc9bb1dd. They show synthetic QA/demo data, not real roommate information. Home, expenses, chores, supplies and members are included. Debug labels are retained so screenshots are not misrepresented as a production release.
-- `assets/roomly-mark.svg`, `assets/roomly-logo-horizontal.svg`, `assets/roomly-share-card.png`: existing Roomly branding.
+- `index.html`: landing page. Its text is written in Darija, so it stays readable and gets a Moroccan link preview even without JavaScript.
+- `visitor.js`: runs first and picks the language (link, last choice, then browser) and the look.
+- `i18n.js`: loads `locales.json` and fills the page.
+- `ma/`, `ma-fr/`, `fr/`, `en/`, `tr/`, `de/`, `ar/`: short links with their own link preview (`assets/share/`) that open the page in that language. Use these in posts and ads. `ma/` and `ma-fr/` always show the Moroccan look. Their titles repeat `locales.json`, so change both.
+- `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
+- `site.js`: screenshots, full-size view and the GitHub Releases lookup behind the download button.
+- `share.html`, `share.js`: share the public website link, in the visitor's language.
+- `privacy.html`, `delete-account.html`: legal pages, in English.
+- `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.
+- `assets/logo/`, `assets/art/`: brand v2 logo, drawings and patterns.
+- `assets/fonts/`: Rubik, self-hosted, under the SIL Open Font License (`Rubik-OFL.txt`).
+- `assets/screens/`: screens of the redesigned Flutter app, captured on 24 December 2026 from a browser build connected to local emulators, not from a phone. People, homes and amounts are invented. `ary` and the `-ma` sets show a home in Morocco, the others a home elsewhere.
 
-No desktop section, desktop concept, installer detection or desktop download is included.
+## Moroccan look
+
+Zellige, the gas bottle, the teapot and Moroccan examples are for Morocco only. A visitor gets them when the clock is set to Morocco, the browser lists a Moroccan region, the language is Darija, or the link says `?country=ma`. Everyone else gets the general look with the same logo, colors and font. Put new Moroccan art in `.only-morocco` with an `.only-general` partner.
+
+No desktop section or desktop download is included. There is no waitlist or email collection.
 
 ## Privacy and beta scope
 
-Do not commit credentials, keystores, private user data or account invitation codes. The static website loads Google Fonts and requests public GitHub release metadata. The privacy overview is not a complete legal privacy policy. Shared apartment data in the app is subject to member access rights.
+Do not commit credentials, keystores, private user data or account invitation codes. The website loads nothing from third parties except public release metadata from GitHub, and remembers the chosen language in the visitor's browser. The privacy overview on the landing page is not a complete legal privacy policy. Shared apartment data in the app is subject to member access rights.
 
-Automatic notifications/reminders and trusted account/apartment lifecycle features are unavailable in the Spark private beta. The website explains these limits. Account/deletion requests should go to the organizer.
+Automatic notifications/reminders and trusted account/apartment lifecycle features are unavailable in the Spark private beta, and the website says so. Account and deletion requests go to the organizer.
 
-Serve this folder with any static HTTP server to preview. GitHub Pages publishes the main branch root. Test navigation, five languages, screenshot dialog keyboard closing, download failure/empty-release states, share links and responsive layout before updating the main branch.
+## Preview and publish
+
+Serve this folder with any static HTTP server to preview. GitHub Pages publishes the root of the main branch. Before updating main, check the six languages, both looks, keyboard closing of the screenshot view, the no-release, available and failed-lookup states, share links, and phone and desktop widths.
