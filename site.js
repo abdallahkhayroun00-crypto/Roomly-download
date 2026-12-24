@@ -55,6 +55,9 @@
   i18n.onRender(() => {
     document.title = i18n.text('title');
     document.querySelector('meta[name="description"]').content = i18n.text('description');
+    document.querySelectorAll('#privacy a[href*=".html"]').forEach(link => {
+      link.href = `${link.pathname}?lang=${i18n.language}`;
+    });
     document.querySelectorAll('[data-screen]').forEach(link => {
       const title = i18n.text(link.dataset.screen);
       const image = link.querySelector('img');

@@ -17,6 +17,7 @@ const RoomlyVisitor = (() => {
   const morocco = inMorocco();
 
   // Order: ?lang= in the link, the visitor's last choice, then Darija.
+  // The legal pages set data-default="en": app stores open them directly and need the reference version.
   // The browser language is not used: the short links (/fr/, /tr/...) open the other languages.
   function detectLanguage() {
     const asked = params.get('lang');
@@ -24,7 +25,7 @@ const RoomlyVisitor = (() => {
     let saved = null;
     try { saved = localStorage.getItem('roomly-language'); } catch { /* private mode */ }
     if (languages.includes(saved)) return saved;
-    return 'ary';
+    return root.dataset.default || 'ary';
   }
 
   // The Moroccan look is for Morocco and for Darija speakers anywhere. Everyone else gets the general one.

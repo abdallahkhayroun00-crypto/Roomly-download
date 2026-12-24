@@ -15,10 +15,12 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 - `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
 - `site.js`: screenshots, full-size view and the GitHub Releases lookup behind the download button.
 - `tester.js`: the "I want to test" form (full name, Google account email, consent). It sends each request to the web app address set at the top of the file, or opens the visitor's email app while that is empty.
+- `assets/email/`: pictures for the tester thank-you email. Emails already sent load them from here, so do not rename or delete them.
 - `tester-signup/Code.gs`: the Google Apps Script behind the form. It runs in the owner's Google Sheet, adds a row per person and sends the thank-you email. A change here takes effect only after it is pasted there and deployed as a new version.
 - The form promises testers who stay 14 days that Roomly, Plus included, is free for them for life (`testerGift`), so keep a record of who they are. It is hidden once a public APK exists.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
-- `privacy.html`, `terms.html`, `delete-account.html`: legal pages, in English. The app and the store listings link to them, so keep the addresses.
+- `privacy.html`, `terms.html`, `delete-account.html`: legal pages. The app and the store listings link to them, so keep the addresses. The English text in the page is the reference and shows when the page is opened directly, for example by an app store reviewer.
+- `legal/`, `legal.js`: the same pages in the other five languages. When the English text changes, change all five files too.
 - `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.
 - `assets/logo/`, `assets/art/`: brand v2 logo, drawings and patterns.
 - `assets/fonts/`: Rubik, self-hosted, under the SIL Open Font License (`Rubik-OFL.txt`).

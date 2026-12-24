@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
-.loading [data-i18n],.loading .phone{visibility:hidden}
+.loading [data-i18n],.loading .legal main,.loading .phone{visibility:hidden}
 img,svg{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -193,7 +193,9 @@ dialog img{width:auto;max-height:calc(100dvh - 130px);margin-inline:auto;border-
 .socials a:hover{background:var(--mist)}
 .message{min-height:1.600em;font-weight:500;color:var(--cobalt)}
 
+.legal .language{margin-inline-start:auto}
 .legal main{max-width:760px;padding-block:48px 80px}
+.legal .reference{padding:12px 16px;border-radius:14px;background:var(--cloud);font-size:15px}
 .legal h1{font-size:clamp(32px,5vw,46px);margin-block-end:20px}
 .legal h2{font-size:24px;margin-block:36px 10px}
 .legal p,.legal ul{margin-block-end:14px}
