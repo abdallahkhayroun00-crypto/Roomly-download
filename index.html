@@ -1,21 +1,173 @@
 <!doctype html>
-<html lang="en" dir="ltr"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#F5F1EA"><meta name="description" content="Roomly for Android. Organize shared expenses, chores, bills and household supplies. Explore real app screens and the private beta.">
-<title>Roomly — Live together better.</title><link rel="canonical" href="https://abdallahkhayroun00-crypto.github.io/Roomly-download/">
-<meta property="og:title" content="Roomly — Live together better."><meta property="og:type" content="website"><meta property="og:description" content="A shared home. A little more together. Discover Roomly for Android."><meta property="og:url" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/"><meta property="og:image" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/assets/roomly-share-card.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="./assets/roomly-mark.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="./site.css?v=20261004-2">
-<script defer src="./site.js"></script></head><body>
-<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<header class="shell header"><a class="brand" href="./" aria-label="Roomly home"><img src="./assets/roomly-mark.svg" width="44" height="44" alt=""><span>Roomly</span></a><nav aria-label="Main navigation"><a href="#screens" data-i18n="navScreens">Screens</a><a href="#features" data-i18n="navFeatures">Features</a><a href="#how-it-works" data-i18n="navInstall">Installation</a></nav><div class="header-actions"><label for="language" class="sr-only" data-i18n="language">Website language</label><select id="language"><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="ar">العربية</option></select><a class="button small" href="#download" data-i18n="navGet">Get Roomly</a></div></header>
+<html lang="ary" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roomly: الدار هانية، والصحبة باقية</title>
+<meta name="description" content="فلوس الدار، الشغال وشنو خاص، كلشي فبلاصة وحدة. تطبيق ديال Android للناس لي ساكنين مجموعين.">
+<meta name="theme-color" content="#2446D8">
+<link rel="canonical" href="https://abdallahkhayroun00-crypto.github.io/Roomly-download/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roomly">
+<meta property="og:title" content="Roomly: الدار هانية، والصحبة باقية">
+<meta property="og:description" content="فلوس الدار، الشغال وشنو خاص، كلشي فبلاصة وحدة. تطبيق ديال Android للناس لي ساكنين مجموعين.">
+<meta property="og:url" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/">
+<meta property="og:image" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/assets/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/logo/roomly-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/logo/roomly-app-icon-180.png">
+<link rel="preload" href="./assets/fonts/rubik-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./site.css">
+<script>
+(() => {
+  // Darija is written in the page; hide the text for a moment only when another language is about to replace it.
+  const root = document.documentElement;
+  root.classList.add('loading');
+  setTimeout(() => root.classList.remove('loading'), 1500);
+})();
+</script>
+<script defer src="./i18n.js"></script>
+<script defer src="./site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">دوز للمحتوى</a>
+<div class="top"><header class="shell header">
+<a class="brand" href="./"><img src="./assets/logo/roomly-logo-on-dark.svg" alt="Roomly" width="150" height="40"></a>
+<nav aria-label="القائمة" data-i18n-label="navMain">
+<a href="#features" data-i18n="navFeatures">شنو كيدير</a>
+<a href="#screens" data-i18n="navScreens">شوف التطبيق</a>
+<a href="#how-it-works" data-i18n="navInstall">كيفاش تبدا</a>
+<a href="#help" data-i18n="navHelp">أسئلة</a>
+</nav>
+<label class="language"><span class="visually-hidden" data-i18n="language">لغة الموقع</span><select id="language" autocomplete="off">
+<option value="ary" lang="ary">الدارجة</option><option value="ar" lang="ar">العربية</option><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option><option value="de" lang="de">Deutsch</option>
+</select></label>
+</header></div>
 <main id="main">
-<section class="shell hero" aria-labelledby="hero-title"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">ROOMLY FOR ANDROID</span></p><h1 id="hero-title"><span data-i18n="hero1">A shared home.</span><span class="accent" data-i18n="hero2">A little more together.</span></h1><p class="lead" data-i18n="lead">Chores, expenses, bills and the everyday things. One place to keep your home on the same page.</p><div class="actions"><a class="button" href="#download"><span data-i18n="cta">Get Roomly for Android</span><span aria-hidden="true">↗</span></a><a class="text-link" href="#screens" data-i18n="see">Explore the app</a></div><p class="beta-label"><span class="dot"></span><span data-i18n="badge">Private beta</span></p></div><div class="hero-visual"><div class="halo" aria-hidden="true"></div><div class="phone secondary"><img src="./assets/screenshots/expenses.png" alt="Roomly Expenses screen with demo balances" width="720" height="1440"></div><div class="phone primary"><img src="./assets/screenshots/home.png" alt="Roomly Home screen in a demo apartment" width="720" height="1440" fetchpriority="high"></div><p class="visual-note" data-i18n="heroNote">Real Android screens · Demo apartment</p></div></section>
-<section class="shell section" id="screens" aria-labelledby="screens-title"><div class="section-heading"><p class="eyebrow" data-i18n="screensK">A LOOK INSIDE</p><h2 id="screens-title" data-i18n="screensH">Your home, in your pocket.</h2><p data-i18n="screensP">Explore real screens from the Android test build. Tap a screen to take a closer look.</p></div><div class="screen-grid"><article class="screen-card"><h3 data-i18n="home">Home</h3><p data-i18n="homeP">The day ahead, at a glance.</p><a class="screen-open" href="./assets/screenshots/home.png" data-screen="home" aria-label="View Home screenshot"><img src="./assets/screenshots/home.png" alt="Roomly Home screen with demo data" width="720" height="1440" loading="lazy"></a></article><article class="screen-card"><h3 data-i18n="expenses">Expenses</h3><p data-i18n="expensesP">Keep shared spending clear.</p><a class="screen-open" href="./assets/screenshots/expenses.png" data-screen="expenses" aria-label="View Expenses screenshot"><img src="./assets/screenshots/expenses.png" alt="Roomly Expenses screen with demo data" width="720" height="1440" loading="lazy"></a></article><article class="screen-card"><h3 data-i18n="chores">Chores</h3><p data-i18n="choresP">A fairer share of the housework.</p><a class="screen-open" href="./assets/screenshots/chores.png" data-screen="chores" aria-label="View Chores screenshot"><img src="./assets/screenshots/chores.png" alt="Roomly Chores screen with demo data" width="720" height="1440" loading="lazy"></a></article><article class="screen-card"><h3 data-i18n="supplies">Supplies</h3><p data-i18n="suppliesP">Know what the home needs.</p><a class="screen-open" href="./assets/screenshots/supplies.png" data-screen="supplies" aria-label="View Supplies screenshot"><img src="./assets/screenshots/supplies.png" alt="Roomly Supplies screen with demo data" width="720" height="1440" loading="lazy"></a></article><article class="screen-card"><h3 data-i18n="members">Members</h3><p data-i18n="membersP">Everyone in one shared space.</p><a class="screen-open" href="./assets/screenshots/members.png" data-screen="members" aria-label="View Members screenshot"><img src="./assets/screenshots/members.png" alt="Roomly Members screen with demo data" width="720" height="1440" loading="lazy"></a></article></div><p class="caption" data-i18n="screenNote">Screens use demo data from a test build. The private beta has a limited set of features.</p></section>
-<section class="features-band" id="features" aria-labelledby="features-title"><div class="shell section"><div class="section-heading"><p class="eyebrow" data-i18n="featuresK">THE EVERYDAY, SORTED</p><h2 id="features-title" data-i18n="featuresH">Less back-and-forth. More living.</h2><p data-i18n="featuresP">Small tools for the things you share every day.</p></div><div class="feature-grid"><article><span class="feature-icon" aria-hidden="true">↗</span><h3 data-i18n="f1">Shared expenses</h3><p data-i18n="f1p">Split purchases, follow balances and record when your share is settled.</p></article><article><span class="feature-icon" aria-hidden="true">✓</span><h3 data-i18n="f2">Household chores</h3><p data-i18n="f2p">Assign tasks, track what is due and rotate recurring chores.</p></article><article><span class="feature-icon" aria-hidden="true">▤</span><h3 data-i18n="f3">Bills in one place</h3><p data-i18n="f3p">Keep due dates and payment status together, with shared expense splits.</p></article><article><span class="feature-icon" aria-hidden="true">⌂</span><h3 data-i18n="f4">Shared supplies</h3><p data-i18n="f4p">Track the essentials and let your roommates know what needs replacing.</p></article></div></div></section>
-<section class="shell section" id="download" aria-labelledby="download-title"><div class="section-heading"><p class="eyebrow" data-i18n="downloadK">GET ROOMLY</p><h2 id="download-title" data-i18n="downloadH">Start with your shared home.</h2><p data-i18n="downloadP">Roomly is currently being tested privately by a small group on Android.</p></div><div class="download-grid"><article class="download-card"><img src="./assets/roomly-mark.svg" alt="" width="64" height="64"><h3 data-i18n="downloadTitle">Roomly for Android</h3><p class="caption" data-i18n="downloadSub">Private beta · APK installation</p><a class="button" id="apk-link" href="mailto:contact.abdallahkhayroun@gmail.com?subject=Roomly%20private%20beta%20APK"><span id="apk-label" data-i18n="request">Ask the organizer for the APK</span><span aria-hidden="true">↗</span></a><p id="release-status" role="status" aria-live="polite" data-i18n="privateStatus">The beta APK is shared directly with invited testers. A public APK has not been published here yet.</p><a class="text-link" href="https://github.com/abdallahkhayroun00-crypto/Roomly-download/releases" target="_blank" rel="noopener noreferrer" data-i18n="releaseLink">View public releases</a></article><aside class="beta-card"><span class="pill" data-i18n="badge">Private beta</span><h3 data-i18n="betaH">What is included in this beta?</h3><p data-i18n="betaP">Shared expenses, chores, bills, supplies and apartment preferences are available. Automatic notifications and reminders, account deletion, leaving or deleting an apartment, removing active members and deposit payment updates are not available yet. Contact the organizer for account or apartment changes.</p></aside></div></section>
-<section class="shell section" id="how-it-works" aria-labelledby="install-title"><div class="section-heading"><p class="eyebrow" data-i18n="installK">GETTING STARTED</p><h2 id="install-title" data-i18n="installH">Three steps to settle in.</h2></div><ol class="steps"><li><span class="step-number" aria-hidden="true">01</span><h3 data-i18n="s1">Get the test build</h3><p data-i18n="s1p">Invited testers receive the Android APK from the organizer.</p></li><li><span class="step-number" aria-hidden="true">02</span><h3 data-i18n="s2">Install on your phone</h3><p data-i18n="s2p">Open the APK and follow Android’s installation instructions. Check the source before allowing installation.</p></li><li><span class="step-number" aria-hidden="true">03</span><h3 data-i18n="s3">Bring your home together</h3><p data-i18n="s3p">Create an account, verify your email and create or join your shared apartment.</p></li></ol><p class="caption" data-i18n="installFoot">Updates are installed with a new APK. This beta is not a public app-store release.</p></section>
-<section class="shell section faq" id="help" aria-labelledby="faq-title"><div class="section-heading"><p class="eyebrow" data-i18n="faqK">A LITTLE HELP</p><h2 id="faq-title" data-i18n="faqH">Before you move in.</h2></div><div><details><summary data-i18n="q1">Can I download Roomly now?</summary><p data-i18n="a1">The Android private beta is ready for invited testers. Ask the organizer for the APK. Public releases, when published, will appear in the download section.</p></details><details><summary data-i18n="q2">Are these actual app screenshots?</summary><p data-i18n="a2">Yes. These are screenshots captured from an Android test build using a demo apartment, not illustrations. The interface shown is in English; the selector on this website changes the website language.</p></details><details><summary data-i18n="q3">How do I join an apartment?</summary><p data-i18n="a3">Create an account and verify your email. Your apartment admin can then invite you. Keep apartment invite codes private.</p></details><details><summary data-i18n="q4">Will I receive reminders?</summary><p data-i18n="a4">Automatic notifications and scheduled reminders are not available in this private beta.</p></details><details><summary data-i18n="q5">How do I report a problem or delete my account?</summary><p data-i18n="a5">Contact the organizer below. Account and apartment changes need organizer assistance during the private beta. Do not send passwords or apartment invite codes.</p></details></div></section>
-<section class="shell section bottom-grid"><article id="privacy"><h2 data-i18n="privacyH">Your home. Your information.</h2><p data-i18n="privacyP">This website does not ask for your app password, banking details or apartment invite code. It loads fonts from Google and checks public GitHub releases. Information added inside a shared apartment may be visible to its members according to their access. This overview does not replace a full privacy policy.</p><a class="text-link" href="mailto:contact.abdallahkhayroun@gmail.com?subject=Roomly%20privacy%20question" data-i18n="privacyLink">Ask about your data</a></article><article class="feedback" id="feedback"><h2 data-i18n="feedbackH">Help make Roomly feel like home.</h2><p data-i18n="feedbackP">Found something confusing, or have an idea? Tell us what happened and which screen you were using. Share only non-sensitive details.</p><a class="button" href="mailto:contact.abdallahkhayroun@gmail.com?subject=Roomly%20feedback" data-i18n="feedbackLink">Send feedback</a><a class="text-link share-link" href="./share.html" data-i18n="share">Share the Roomly website</a></article></section>
-</main><footer class="shell footer"><a class="brand" href="./"><img src="./assets/roomly-mark.svg" width="36" height="36" alt=""><span>Roomly</span></a><div><p data-i18n="footer">Live together better.</p><p class="caption" data-i18n="footerNote">Android private beta · Public launch is planned for later.</p></div></footer>
-<dialog id="screen-dialog"><form method="dialog"><button class="dialog-close" data-i18n="close">Close screenshot</button></form><h2 id="dialog-title"></h2><img id="dialog-image" alt="" width="720" height="1440"></dialog>
-</body></html>
+<section class="hero-band" aria-labelledby="hero-title"><div class="shell hero">
+<div class="hero-copy">
+<h1 id="hero-title"><span data-i18n="hero1">الدار هانية،</span> <span class="accent" data-i18n="hero2">والصحبة باقية.</span></h1>
+<p class="lead" data-i18n="lead">شكون خلّص الضو؟ نوبة شكون فالزبل؟ البوطا سالات؟ Roomly كتجاوب، ونتوما تهناو من الصداع.</p>
+<div class="actions">
+<a class="button light" href="#download" data-i18n="navGet">جيب Roomly</a>
+<a class="quiet" href="#screens" data-i18n="see">شوف التطبيق من الداخل</a>
+</div>
+<p class="badge" data-i18n="badge">Android · نسخة تجريبية خاصة</p>
+</div>
+<div class="hero-art">
+<svg class="door" viewBox="0 -12 400 532" aria-hidden="true"><path d="M50 520V322a200 200 0 1 1 300 0v198z" fill="#FFC93C"/></svg>
+<span class="phone"><img src="./assets/screens/ary/home.webp" data-hero-screen alt="Roomly, الدار" width="780" height="1688"></span>
+<span class="tile stem t1"><img src="./assets/art/teapot.svg" alt="" width="200" height="200"></span>
+<span class="tile bowl t2"><img src="./assets/art/butane.svg" alt="" width="200" height="200"></span>
+<span class="tile leg t3"><img src="./assets/art/glass.svg" alt="" width="200" height="200"></span>
+</div>
+</div></section>
+<div class="zellige" aria-hidden="true"></div>
+
+<section class="shell section" id="features" aria-labelledby="features-title">
+<div class="heading"><h2 id="features-title" data-i18n="featuresH">كلشي ديال الدار، فبلاصة وحدة.</h2><p data-i18n="featuresP">بلا كناش، بلا حسابات فواتساب، وبلا «نساني غير حتى لغدا».</p></div>
+<ul class="rooms">
+<li class="room cobalt"><span class="tile stem"><img src="./assets/art/notebook.svg" alt="" width="200" height="200"></span><div><h3 data-i18n="f1">الفلوس</h3><p data-i18n="f1p">كتب شحال خلّصتي، وهو يقسمها بيناتكم. كل واحد كيشوف شنو كيسالوه وشنو كيتسال، وملي تخلّص كتعلّم عليها.</p></div></li>
+<li class="room coral"><span class="tile bowl"><img src="./assets/art/broom.svg" alt="" width="200" height="200"></span><div><h3 data-i18n="f2">الشغال</h3><p data-i18n="f2p">الماعن، الزبل، الكوزينة: كل واحد ونوبتو، والدور كيدور بوحدو بلا ما تبقاو تعاودو نفس الهضرة.</p></div></li>
+<li class="room ink"><span class="tile round"><img src="./assets/art/bolt.svg" alt="" width="200" height="200"></span><div><h3 data-i18n="f3">الكرا والفاتورات</h3><p data-i18n="f3p">الكرا، الضو، الما، الويفي، السانديك: شوف إمتى خاصهم يتخلصو وشكون خلّص حصتو.</p></div></li>
+<li class="room butter"><span class="tile leg"><img src="./assets/art/basket.svg" alt="" width="200" height="200"></span><div><h3 data-i18n="f4">شنو خاص الدار</h3><p data-i18n="f4p">أتاي، سكر، جافيل، بوطا. لي شاف شي حاجة سالات كيزيدها، ولي نازل للحانوت كيجيبها.</p></div></li>
+</ul>
+</section>
+
+<section class="screens-band" id="screens" aria-labelledby="screens-title">
+<div class="shell section">
+<div class="heading"><h2 id="screens-title" data-i18n="screensH">ها هو من الداخل.</h2><p data-i18n="screensP">شاشات ديال التطبيق بصح، بدار تجريبية. برك على وحدة باش تكبر.</p></div>
+<ul class="screens">
+<li class="screen cobalt"><a class="screen-open" href="./assets/screens/ary/home.webp" data-screen="home" aria-label="كبّر الصورة: الدار">
+<h3 data-i18n="home">الدار</h3>
+<p data-i18n="homeP">نهارك كامل فنظرة وحدة.</p>
+<span class="phone"><img src="./assets/screens/ary/home.webp" alt="Roomly, الدار" width="780" height="1688" loading="lazy"></span></a></li>
+<li class="screen ink"><a class="screen-open" href="./assets/screens/ary/expenses.webp" data-screen="expenses" aria-label="كبّر الصورة: الفلوس">
+<h3 data-i18n="expenses">الفلوس</h3>
+<p data-i18n="expensesP">شكون خلّص، شحال، وعلاش.</p>
+<span class="phone"><img src="./assets/screens/ary/expenses.webp" alt="Roomly, الفلوس" width="780" height="1688" loading="lazy"></span></a></li>
+<li class="screen mist"><a class="screen-open" href="./assets/screens/ary/split.webp" data-screen="split" aria-label="كبّر الصورة: تفاصيل المصروف">
+<h3 data-i18n="split">تفاصيل المصروف</h3>
+<p data-i18n="splitP">الحصة ديالك واضحة، حتى للدرهم.</p>
+<span class="phone"><img src="./assets/screens/ary/split.webp" alt="Roomly, تفاصيل المصروف" width="780" height="1688" loading="lazy"></span></a></li>
+<li class="screen coral"><a class="screen-open" href="./assets/screens/ary/chores.webp" data-screen="chores" aria-label="كبّر الصورة: الشغال">
+<h3 data-i18n="chores">الشغال</h3>
+<p data-i18n="choresP">باين نوبة شكون.</p>
+<span class="phone"><img src="./assets/screens/ary/chores.webp" alt="Roomly, الشغال" width="780" height="1688" loading="lazy"></span></a></li>
+<li class="screen butter"><a class="screen-open" href="./assets/screens/ary/supplies.webp" data-screen="supplies" aria-label="كبّر الصورة: شنو خاص">
+<h3 data-i18n="supplies">شنو خاص</h3>
+<p data-i18n="suppliesP">لائحة وحدة كيشوفوها كاملين.</p>
+<span class="phone"><img src="./assets/screens/ary/supplies.webp" alt="Roomly, شنو خاص" width="780" height="1688" loading="lazy"></span></a></li>
+</ul>
+</div>
+</section>
+
+<section class="download-band" id="download" aria-labelledby="download-title">
+<div class="shell section download">
+<div>
+<h2 id="download-title" data-i18n="downloadH">جيب Roomly لداركم.</h2>
+<p data-i18n="downloadP">دابا التطبيق كيجرّبوه شي ناس قلال على Android، قبل ما يخرج للجميع.</p>
+<div class="beta">
+<h3 data-i18n="betaH">شنو خدّام وشنو مازال؟</h3>
+<p class="yes" data-i18n="betaYes">خدّام: المصاريف، الشغال، الفاتورات، لائحة شنو خاص، وإعدادات الدار.</p>
+<p class="no" data-i18n="betaNo">مازال: الإشعارات والتذكير الأوتوماتيكي، مسح الحساب من التطبيق، الخروج من الدار ولا مسحها، تحييد شي واحد ساكن، وتبديل الضمانة. إلا احتاجيتي شي وحدة من هادو، كتب لينا.</p>
+</div>
+</div>
+<article class="download-card">
+<div class="app-line"><img src="./assets/logo/roomly-app-icon.svg" alt="" width="72" height="72"><div><h3 data-i18n="downloadTitle">Roomly ديال Android</h3><p data-i18n="downloadSub">نسخة تجريبية خاصة · ملف APK</p></div></div>
+<a class="button" id="apk-link" href="mailto:contact.abdallahkhayroun@gmail.com?subject=Roomly%20private%20beta%20APK"><span id="apk-label">طلب التطبيق بالإيميل</span></a>
+<p id="release-status" role="status" aria-live="polite">كنشوفو واش كاين شي نسخة واجدة…</p>
+<a class="link" id="release-link" href="https://github.com/abdallahkhayroun00-crypto/Roomly-download/releases" target="_blank" rel="noopener noreferrer" data-i18n="releaseLink">شوف كاع النسخ</a>
+</article>
+</div>
+<div class="zellige on-ink" aria-hidden="true"></div>
+</section>
+
+<section class="shell section" id="how-it-works" aria-labelledby="install-title">
+<div class="heading"><h2 id="install-title" data-i18n="installH">ثلاثة ديال الخطوات وصافي.</h2></div>
+<ol class="steps">
+<li><span class="tile stem cobalt"><img src="./assets/art/receipt.svg" alt="" width="200" height="200"></span><h3 data-i18n="s1">خود التطبيق</h3><p data-i18n="s1p">إلا كنتي معروض للتجربة، غادي نصيفطو ليك ملف APK.</p></li>
+<li><span class="tile leg butter"><img src="./assets/art/key.svg" alt="" width="200" height="200"></span><h3 data-i18n="s2">ركّبو فتيليفونك</h3><p data-i18n="s2p">حل الملف وتبع شنو كيقول ليك Android. قبل ما توافق، تأكد بلي الملف جاك منّا.</p></li>
+<li><span class="tile bowl coral"><img src="./assets/art/hijab.svg" alt="" width="200" height="200"></span><h3 data-i18n="s3">عيّط على صحاب الدار</h3><p data-i18n="s3p">دير حساب، أكّد الإيميل، وصاوب الدار ولا دخل لدار كاينة.</p></li>
+</ol>
+<p class="note" data-i18n="installFoot">ملي كتخرج نسخة جديدة، كتركّب ملف APK جديد فوق القديم. التطبيق مازال ما كاينش فالمتاجر.</p>
+</section>
+
+<section class="faq-band" id="help" aria-labelledby="faq-title">
+<div class="shell section faq">
+<div class="heading"><h2 id="faq-title" data-i18n="faqH">أسئلة كيسولوها الناس.</h2><div class="people" aria-hidden="true"><span class="tile stem cobalt"><img src="./assets/art/man.svg" alt="" width="200" height="200"></span><span class="tile bowl ink"><img src="./assets/art/hijab.svg" alt="" width="200" height="200"></span><span class="tile round butter"><img src="./assets/art/beard.svg" alt="" width="200" height="200"></span><span class="tile leg coralmist"><img src="./assets/art/woman.svg" alt="" width="200" height="200"></span></div></div>
+<div class="questions">
+<details><summary data-i18n="q1">واش نقدر نتيليشارجي Roomly دابا؟</summary><p data-i18n="a1">إلا كنتي معروض للتجربة، إيه: طلبو منّا بالإيميل. وملي تخرج النسخة للجميع، زر التيليشارجمون غادي يبان هنا بوحدو.</p></details>
+<details><summary data-i18n="q2">واش هاد الصور ديال التطبيق بصح؟</summary><p data-i18n="a2">إيه، هادو شاشات ديال التصميم الجديد. الدار والسميات والمبالغ غير مثال، ماشي ديال شي ناس حقيقيين.</p></details>
+<details><summary data-i18n="q3">كيفاش ندخل لدار كاينة؟</summary><p data-i18n="a3">دير حساب وأكّد الإيميل، ومن بعد الأدمين ديال الدار يعرض عليك. الكود ديال الدار خليه بيناتكم.</p></details>
+<details><summary data-i18n="q4">واش التطبيق كيفكّرني؟</summary><p data-i18n="a4">مازال. الإشعارات والتذكير الأوتوماتيكي ما كاينينش فهاد النسخة التجريبية.</p></details>
+<details><summary data-i18n="q5">لقيت مشكل ولا بغيت نمسح الحساب، شنو ندير؟</summary><p data-i18n="a5">كتب لينا من لتحت وحنا نتكلفو. ما تصيفطش المودباس ولا الكود ديال الدار.</p></details>
+</div>
+</div>
+</section>
+
+<section class="shell section bottom">
+<article id="privacy"><h2 data-i18n="privacyH">حوايج الدار كيبقاو فالدار.</h2><p data-i18n="privacyP">هاد الموقع ما كيطلب منك لا مودباس، لا معلومات البنك، لا كود الدار. كيسوّل غير GitHub واش كاينة نسخة جديدة. وداخل التطبيق، لي كتزيدو فالدار كيقدرو يشوفوه الناس لي ساكنين فيها على حساب الصلاحيات ديالهم.</p>
+<p class="links"><a class="link" href="./privacy.html" data-i18n="privacyFull">سياسة الخصوصية (بالإنجليزية)</a> <a class="link" href="./delete-account.html" data-i18n="deleteLink">مسح الحساب (بالإنجليزية)</a> <a class="link" href="mailto:contact.abdallahkhayroun@gmail.com?subject=Roomly%20privacy%20question" data-i18n="privacyLink">سوّلنا على المعلومات ديالك</a></p></article>
+<article class="feedback" id="feedback"><h2 data-i18n="feedbackH">عندك شي فكرة؟ قولها لينا.</h2><p data-i18n="feedbackP">ولا لقيتي شي حاجة ما خداماش؟ قول لينا شنو وقع وفاينا شاشة. بلا معلومات شخصية.</p>
+<a class="button dark" href="mailto:contact.abdallahkhayroun@gmail.com?subject=Roomly%20feedback" data-i18n="feedbackLink">كتب لينا</a></article>
+</section>
+</main>
+
+<footer class="footer">
+<div class="shell">
+<a class="brand" href="./"><img src="./assets/logo/roomly-logo-on-dark.svg" alt="Roomly" width="150" height="40"></a>
+<p><span data-i18n="hero1">الدار هانية،</span> <span data-i18n="hero2">والصحبة باقية.</span></p>
+<a class="button light share-link" href="./share.html" data-i18n="share">صيفط الموقع لصحابك</a>
+<p class="caption" data-i18n="footerNote">نسخة تجريبية خاصة على Android. الخروج للجميع جاي من بعد.</p>
+</div>
+</footer>
+
+<dialog id="screen-dialog" aria-labelledby="dialog-title">
+<form method="dialog"><h2 id="dialog-title"></h2><button class="dialog-close" data-i18n="close">سد</button></form>
+<img id="dialog-image" alt="" width="780" height="1688">
+</dialog>
+</body>
+</html>
