@@ -9,7 +9,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 ## Website
 
 - `index.html`: landing page. Its text is written in Darija, so it stays readable and gets a Moroccan link preview even without JavaScript.
-- `visitor.js`: runs first and picks the language (link, last choice, then browser) and the look.
+- `visitor.js`: runs first and picks the language (link, last choice, then Darija) and the look.
 - `i18n.js`: loads `locales.json` and fills the page.
 - `ma/`, `ma-fr/`, `fr/`, `en/`, `tr/`, `de/`, `ar/`: short links with their own link preview (`assets/share/`) that open the page in that language. Use these in posts and ads. `ma/` and `ma-fr/` always show the Moroccan look. Their titles repeat `locales.json`, so change both.
 - `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
@@ -23,7 +23,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 
 ## Moroccan look
 
-Zellige, the gas bottle, the teapot and Moroccan examples are for Morocco only. A visitor gets them when the clock is set to Morocco, the browser lists a Moroccan region, the language is Darija, or the link says `?country=ma`. Everyone else gets the general look with the same logo, colors and font. Put new Moroccan art in `.only-morocco` with an `.only-general` partner.
+Zellige, the gas bottle, the teapot and Moroccan examples are for Morocco only. A visitor gets them when the clock is set to Morocco, the browser lists a Moroccan region, the language is Darija, or the link says `?country=ma`. Darija is the default, so the plain address always opens with this look. Everyone else gets the general look with the same logo, colors and font. Put new Moroccan art in `.only-morocco` with an `.only-general` partner.
 
 No desktop section or desktop download is included. There is no waitlist or email collection.
 
