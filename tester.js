@@ -1,8 +1,8 @@
 // The "I want to test" form. Requests go to the Google Sheet behind tester-signup/Code.gs, which also
-// sends the thank-you email. Until its address is set here, the form opens the visitor's email app instead.
+// sends the thank-you email. Without an address here, the form opens the visitor's email app instead.
 (() => {
   'use strict';
-  const signupUrl = ''; // https://script.google.com/macros/s/.../exec
+  const signupUrl = 'https://script.google.com/macros/s/AKfycby5egq6Pirq0MyrAY5hmiKMdZ3GjBr3Ca4oVsBTcTESMH9Ryp_AG2l4IYWG5a6zfdQW/exec';
 
   const i18n = RoomlyI18n;
   const form = document.getElementById('tester');
