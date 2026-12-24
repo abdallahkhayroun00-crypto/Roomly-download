@@ -200,13 +200,13 @@ function sendThanks(name, email, language, fromMorocco) {
     hello, mail.title, mail.text, `14 ${mail.days} ${mail.gift}`, mail.next,
     `${mail.step1}: ${mail.step1p}`, `${mail.step2}: ${mail.step2p}`, `${mail.step3}: ${mail.step3p}`, mail.note,
   ];
-  MailApp.sendEmail({
-    to: email,
+  // GmailApp, not MailApp: it leaves through the support mailbox like an email written by hand.
+  // MailApp uses Google's bulk sender, and its first messages from this new domain did not reach the inbox.
+  // For mail apps that show text only. The invisible marks keep each Arabic line right to left.
+  const plain = lines.map(line => (rtl ? `\u2067${line}\u2069` : line)).join('\n\n');
+  GmailApp.sendEmail(email, mail.subject, `${plain}\n\n${SITE}${mail.page}`, {
     name: 'Roomly',
     replyTo: REPLY_TO,
-    subject: mail.subject,
-    // For mail apps that show text only. The invisible marks keep each Arabic line right to left.
-    body: `${lines.map(line => (rtl ? `\u2067${line}\u2069` : line)).join('\n\n')}\n\n${SITE}${mail.page}`,
     htmlBody: thanksHtml(mail, hello, language, rtl, moroccan),
   });
 }
