@@ -6,11 +6,11 @@
   const dialogImage = document.getElementById('dialog-image');
   const apkLink = document.getElementById('apk-link');
   const apkLabel = document.getElementById('apk-label');
+  const testerForm = document.getElementById('tester');
   const releaseLink = document.getElementById('release-link');
   const status = document.getElementById('release-status');
   // Darija copies, for a visitor whose translations did not load.
   const fallback = {
-    request: apkLabel.textContent,
     downloadReady: 'تيليشارجي التطبيق (APK)',
     privateStatus: 'مازال ما كاين تيليشارجمون للجميع هنا. لي معروض للتجربة كيوصلو التطبيق منّا مباشرة.',
     available: 'النسخة الرسمية واجدة. برك وتيليشارجيها.',
@@ -36,7 +36,11 @@
   }
 
   function renderRelease() {
-    apkLabel.textContent = copy(releaseState === 'available' ? 'downloadReady' : 'request');
+    // People ask to test until there is something to download.
+    const available = releaseState === 'available';
+    apkLabel.textContent = copy('downloadReady');
+    apkLink.hidden = !available;
+    testerForm.hidden = available;
     status.textContent = copy(releaseState);
     // Nothing to browse while there is no published version.
     releaseLink.hidden = releaseState === 'privateStatus';

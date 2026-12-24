@@ -23,6 +23,7 @@
 <script src="./visitor.js"></script>
 <script defer src="./i18n.js"></script>
 <script defer src="./site.js"></script>
+<script defer src="./tester.js"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">دوز للمحتوى</a>
@@ -110,7 +111,21 @@
 </div>
 <article class="download-card">
 <div class="app-line"><img src="./assets/logo/roomly-app-icon.svg" alt="" width="72" height="72"><div><h3 data-i18n="downloadTitle">Roomly ديال Android</h3><p data-i18n="downloadSub">نسخة تجريبية خاصة · ملف APK</p></div></div>
-<a class="button" id="apk-link" href="mailto:support@heyroomly.com?subject=Roomly%20private%20beta%20APK"><span id="apk-label">طلب التطبيق بالإيميل</span></a>
+<a class="button" id="apk-link" href="https://github.com/abdallahkhayroun00-crypto/Roomly-download/releases" hidden><span id="apk-label">تيليشارجي التطبيق (APK)</span></a>
+<form class="tester" id="tester" action="mailto:support@heyroomly.com" method="post" enctype="text/plain">
+<h3 data-i18n="testerH">بغيتي تجرّب Roomly قبل الناس؟</h3>
+<p data-i18n="testerP">خلّي لينا سميتك والإيميل ديالك، وملي تكون بلاصة نكتبو ليك.</p>
+<p class="gift" data-i18n="testerGift">جرّب معانا 14 يوم، وRoomly فابور ليك على طول العمر، حتى Plus.</p>
+<label for="tester-name" data-i18n="testerName">السمية الكاملة</label>
+<input id="tester-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+<label for="tester-email" data-i18n="testerEmail">الإيميل ديال Google (Gmail)</label>
+<input id="tester-email" name="email" type="email" autocomplete="email" dir="ltr" maxlength="200" aria-describedby="tester-hint" required>
+<p class="hint" id="tester-hint" data-i18n="testerHint">نفس الإيميل لي خدام بيه فـ Google Play فتيليفونك.</p>
+<label class="agree"><input id="tester-ok" type="checkbox" required><span data-i18n="testerOk">موافق تخليو سميتي والإيميل ديالي غير للتجربة ديال Roomly والهدية ديالها. نقدر نطلب تمسحوهم فأي وقت.</span></label>
+<input class="visually-hidden" id="tester-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="button" type="submit" data-i18n="testerSend">بغيت نجرّب</button>
+<p class="message" id="tester-message" role="status" aria-live="polite"></p>
+</form>
 <p id="release-status" role="status" aria-live="polite">كنشوفو واش كاين شي نسخة واجدة…</p>
 <a class="link" id="release-link" href="https://github.com/abdallahkhayroun00-crypto/Roomly-download/releases" target="_blank" rel="noopener noreferrer" data-i18n="releaseLink">شوف كاع النسخ</a>
 </article>
@@ -132,7 +147,7 @@
 <div class="shell section faq">
 <div class="heading"><h2 id="faq-title" data-i18n="faqH">أسئلة كيسولوها الناس.</h2><div class="people" aria-hidden="true"><span class="tile stem cobalt"><img src="./assets/art/man.svg" alt="" width="200" height="200"></span><span class="tile bowl ink"><img src="./assets/art/hijab.svg" alt="" width="200" height="200"></span><span class="tile round butter"><img src="./assets/art/beard.svg" alt="" width="200" height="200"></span><span class="tile leg coralmist"><img src="./assets/art/woman.svg" alt="" width="200" height="200"></span></div></div>
 <div class="questions">
-<details><summary data-i18n="q1">واش نقدر نتيليشارجي Roomly دابا؟</summary><p data-i18n="a1">إلا كنتي معروض للتجربة، إيه: طلبو منّا بالإيميل. وملي تخرج النسخة للجميع، زر التيليشارجمون غادي يبان هنا بوحدو.</p></details>
+<details><summary data-i18n="q1">واش نقدر نتيليشارجي Roomly دابا؟</summary><p data-i18n="a1">مازال ماشي للجميع. إلا بغيتي تجرّبو، عمّر سميتك والإيميل ديالك فالبلاصة ديال «بغيت نجرّب». وملي تخرج النسخة للجميع، زر التيليشارجمون غادي يبان هنا بوحدو.</p></details>
 <details><summary data-i18n="q2">واش هاد الصور ديال التطبيق بصح؟</summary><p data-i18n="a2">إيه، هادو شاشات ديال التصميم الجديد. الدار والسميات والمبالغ غير مثال، ماشي ديال شي ناس حقيقيين.</p></details>
 <details><summary data-i18n="q3">كيفاش ندخل لدار كاينة؟</summary><p data-i18n="a3">دير حساب وأكّد الإيميل، ومن بعد الأدمين ديال الدار يعرض عليك. الكود ديال الدار خليه بيناتكم.</p></details>
 <details><summary data-i18n="q4">واش التطبيق كيفكّرني؟</summary><p data-i18n="a4">مازال. الإشعارات والتذكير الأوتوماتيكي ما كاينينش فهاد النسخة التجريبية.</p></details>
@@ -142,7 +157,7 @@
 </section>
 
 <section class="shell section bottom">
-<article id="privacy"><h2 data-i18n="privacyH">حوايج الدار كيبقاو فالدار.</h2><p data-i18n="privacyP">هاد الموقع ما كيطلب منك لا مودباس، لا معلومات البنك، لا كود الدار. كيسوّل غير GitHub واش كاينة نسخة جديدة. وداخل التطبيق، لي كتزيدو فالدار كيقدرو يشوفوه الناس لي ساكنين فيها على حساب الصلاحيات ديالهم.</p>
+<article id="privacy"><h2 data-i18n="privacyH">حوايج الدار كيبقاو فالدار.</h2><p data-i18n="privacyP">هاد الموقع ما كيطلب منك لا مودباس، لا معلومات البنك، لا كود الدار. وإلا طلبتي تجرّب، كتوصلنا غير السمية والإيميل. ومن غير هادشي، كيسوّل غير GitHub واش كاينة نسخة جديدة. وداخل التطبيق، لي كتزيدو فالدار كيقدرو يشوفوه الناس لي ساكنين فيها على حساب الصلاحيات ديالهم.</p>
 <p class="links"><a class="link" href="./privacy.html" data-i18n="privacyFull">سياسة الخصوصية (بالإنجليزية)</a> <a class="link" href="./delete-account.html" data-i18n="deleteLink">مسح الحساب (بالإنجليزية)</a> <a class="link" href="mailto:support@heyroomly.com?subject=Roomly%20privacy%20question" data-i18n="privacyLink">سوّلنا على المعلومات ديالك</a></p></article>
 <article class="feedback" id="feedback"><h2 data-i18n="feedbackH">عندك شي فكرة؟ قولها لينا.</h2><p data-i18n="feedbackP">ولا لقيتي شي حاجة ما خداماش؟ قول لينا شنو وقع وفاينا شاشة. بلا معلومات شخصية.</p>
 <a class="button dark" href="mailto:support@heyroomly.com?subject=Roomly%20feedback" data-i18n="feedbackLink">كتب لينا</a></article>
