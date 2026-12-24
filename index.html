@@ -12,7 +12,7 @@
 <meta property="og:title" content="Roomly: الدار هانية، والصحبة باقية">
 <meta property="og:description" content="فلوس الدار، الشغال وشنو خاص، كلشي فبلاصة وحدة. تطبيق ديال Android للناس لي ساكنين مجموعين.">
 <meta property="og:url" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/">
-<meta property="og:image" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/assets/share-card.png">
+<meta property="og:image" content="https://abdallahkhayroun00-crypto.github.io/Roomly-download/assets/share/ma.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,14 +20,7 @@
 <link rel="apple-touch-icon" href="./assets/logo/roomly-app-icon-180.png">
 <link rel="preload" href="./assets/fonts/rubik-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./site.css">
-<script>
-(() => {
-  // Darija is written in the page; hide the text for a moment only when another language is about to replace it.
-  const root = document.documentElement;
-  root.classList.add('loading');
-  setTimeout(() => root.classList.remove('loading'), 1500);
-})();
-</script>
+<script src="./visitor.js"></script>
 <script defer src="./i18n.js"></script>
 <script defer src="./site.js"></script>
 </head>
@@ -57,14 +50,14 @@
 <p class="badge" data-i18n="badge">Android · نسخة تجريبية خاصة</p>
 </div>
 <div class="hero-art">
-<svg class="door" viewBox="0 -12 400 532" aria-hidden="true"><path d="M50 520V322a200 200 0 1 1 300 0v198z" fill="#FFC93C"/></svg>
+<svg class="door" viewBox="0 -12 400 532" aria-hidden="true"><path class="only-morocco" d="M50 520V322a200 200 0 1 1 300 0v198z" fill="#FFC93C"/><path class="only-general" d="M20 520V170a180 180 0 0 1 360 0v350z" fill="#FFC93C"/></svg>
 <span class="phone"><img src="./assets/screens/ary/home.webp" data-hero-screen alt="Roomly, الدار" width="780" height="1688"></span>
-<span class="tile stem t1"><img src="./assets/art/teapot.svg" alt="" width="200" height="200"></span>
-<span class="tile bowl t2"><img src="./assets/art/butane.svg" alt="" width="200" height="200"></span>
-<span class="tile leg t3"><img src="./assets/art/glass.svg" alt="" width="200" height="200"></span>
+<span class="tile stem t1"><img class="only-morocco" src="./assets/art/teapot.svg" alt="" width="200" height="200" loading="lazy"><img class="only-general" src="./assets/art/mug.svg" alt="" width="200" height="200" loading="lazy"></span>
+<span class="tile bowl t2"><img class="only-morocco" src="./assets/art/butane.svg" alt="" width="200" height="200" loading="lazy"><img class="only-general" src="./assets/art/washer.svg" alt="" width="200" height="200" loading="lazy"></span>
+<span class="tile leg t3"><img class="only-morocco" src="./assets/art/glass.svg" alt="" width="200" height="200" loading="lazy"><img class="only-general" src="./assets/art/plant.svg" alt="" width="200" height="200" loading="lazy"></span>
 </div>
 </div></section>
-<div class="zellige" aria-hidden="true"></div>
+<div class="pattern" aria-hidden="true"></div>
 
 <section class="shell section" id="features" aria-labelledby="features-title">
 <div class="heading"><h2 id="features-title" data-i18n="featuresH">كلشي ديال الدار، فبلاصة وحدة.</h2><p data-i18n="featuresP">بلا كناش، بلا حسابات فواتساب، وبلا «نساني غير حتى لغدا».</p></div>
@@ -122,7 +115,7 @@
 <a class="link" id="release-link" href="https://github.com/abdallahkhayroun00-crypto/Roomly-download/releases" target="_blank" rel="noopener noreferrer" data-i18n="releaseLink">شوف كاع النسخ</a>
 </article>
 </div>
-<div class="zellige on-ink" aria-hidden="true"></div>
+<div class="pattern on-ink" aria-hidden="true"></div>
 </section>
 
 <section class="shell section" id="how-it-works" aria-labelledby="install-title">

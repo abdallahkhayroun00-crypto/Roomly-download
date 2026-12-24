@@ -46,6 +46,9 @@ main :focus-visible{outline-color:var(--cobalt)}
 .quiet{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration-thickness:2px;text-underline-offset:6px}
 .link{display:inline-flex;align-items:center;min-height:44px;color:var(--cobalt);font-weight:500;text-underline-offset:5px}
 
+/* Set by visitor.js. Without scripts the page stays Moroccan, like its Darija text. */
+[data-look=general] .only-morocco,html:not([data-look=general]) .only-general{display:none}
+
 /* The logo's three pieces are the frames for every drawing. */
 .tile{display:flex;align-items:center;justify-content:center;flex:none;width:96px;aspect-ratio:1;overflow:hidden;background:#fff}
 .tile img{width:66%}
@@ -56,8 +59,12 @@ main :focus-visible{outline-color:var(--cobalt)}
 .tile.cobalt{background:var(--cobalt)}.tile.coral{background:var(--coral)}.tile.butter{background:var(--butter)}.tile.ink{background:var(--ink)}.tile.coralmist{background:var(--coral-mist)}
 .phone{display:block;overflow:hidden;border:7px solid var(--ink);border-radius:36px;background:var(--cloud)}
 .phone img{width:100%}
-.zellige{height:90px;background:var(--cobalt) url(./assets/art/zellige-cobalt.svg) center top/135px}
-.zellige.on-ink{background:var(--ink) url(./assets/art/zellige-ink.svg) center top/135px}
+.pattern{height:90px;background:var(--cobalt) url(./assets/art/zellige-cobalt.svg) center top/135px}
+.pattern.on-ink{background:var(--ink) url(./assets/art/zellige-ink.svg) center top/135px}
+
+[data-look=general] .pattern{background-image:url(./assets/art/pieces-cobalt.svg)}
+[data-look=general] .pattern.on-ink{background-image:url(./assets/art/pieces-ink.svg)}
+[data-look=general] :is(.top,.hero-band,.footer){background-image:url(./assets/art/pieces-texture.svg);background-size:240px}
 
 .top{background:var(--cobalt) url(./assets/art/stars-cobalt.svg) center bottom/92px;color:#fff}
 .header{display:flex;align-items:center;gap:28px;padding-block:18px}
@@ -194,8 +201,8 @@ dialog img{width:auto;max-height:calc(100dvh - 130px);margin-inline:auto;border-
 .hero-copy{padding-block:28px 12px}
 .lead{font-size:18px}
 .hero-art{max-width:340px}
-.zellige{height:60px;background-size:90px}
-.zellige.on-ink{background-size:90px}
+.pattern{height:60px;background-size:90px}
+.pattern.on-ink{background-size:90px}
 .rooms{grid-template-columns:minmax(0,1fr);gap:12px}
 .room{flex-direction:row;align-items:flex-start;gap:18px}
 .room .tile{width:84px}

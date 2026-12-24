@@ -1,37 +1,23 @@
-// Shared by index.html and share.html: picks the language, loads locales.json and fills the page.
+// Shared by index.html and share.html: loads locales.json and fills the page.
 const RoomlyI18n = (() => {
   'use strict';
-  const languages = ['ary', 'ar', 'fr', 'en', 'tr', 'de'];
+  const {languages} = RoomlyVisitor;
   const rtl = ['ary', 'ar'];
   const root = document.documentElement;
   const selector = document.getElementById('language');
   const listeners = [];
   let locales = null;
 
-  function saved() {
-    try { return localStorage.getItem('roomly-language'); } catch { return null; }
-  }
-  // Order: ?lang= in the link, the visitor's last choice, then the browser languages.
-  function detect() {
-    const asked = new URLSearchParams(location.search).get('lang');
-    if (languages.includes(asked)) return asked;
-    if (languages.includes(saved())) return saved();
-    let zone = '';
-    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { /* unknown zone */ }
-    const inMorocco = zone === 'Africa/Casablanca' || zone === 'Africa/El_Aaiun';
-    for (const tag of navigator.languages || [navigator.language || '']) {
-      const [base, region] = tag.toLowerCase().split('-');
-      if (base === 'ary' || (base === 'ar' && (region === 'ma' || inMorocco))) return 'ary';
-      if (languages.includes(base)) return base;
-    }
-    return inMorocco ? 'ary' : 'en';
-  }
+  let language = RoomlyVisitor.language;
 
-  let language = detect();
-
-  function text(key) { return locales?.[language]?.[key] ?? ''; }
+  // Some lines name Moroccan things. They have a "_general" version for everyone else.
+  function text(key) {
+    const copy = locales?.[language];
+    return (!RoomlyVisitor.moroccan && copy?.[`${key}_general`]) || copy?.[key] || '';
+  }
   function render() {
     if (!locales) return;
+    RoomlyVisitor.setLook(language);
     root.lang = language;
     root.dir = rtl.includes(language) ? 'rtl' : 'ltr';
     selector.value = language;
@@ -71,6 +57,7 @@ const RoomlyI18n = (() => {
     render();
   }).catch(() => {
     // The page itself is written in Darija and stays readable without the translations.
+    RoomlyVisitor.setLook('ary');
     selector.value = 'ary';
     selector.disabled = true;
     root.classList.remove('loading');

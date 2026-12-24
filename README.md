@@ -7,15 +7,21 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 ## Website
 
 - `index.html`: landing page. Its text is written in Darija, so it stays readable and gets a Moroccan link preview even without JavaScript.
-- `i18n.js`: picks the language (link, last choice, then browser; Darija for Arabic speakers in Morocco) and fills the page from `locales.json`.
-- `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. Darija and Arabic are RTL.
+- `visitor.js`: runs first and picks the language (link, last choice, then browser) and the look.
+- `i18n.js`: loads `locales.json` and fills the page.
+- `ma/`, `ma-fr/`, `fr/`, `en/`, `tr/`, `de/`, `ar/`: short links with their own link preview (`assets/share/`) that open the page in that language. Use these in posts and ads. `ma/` and `ma-fr/` always show the Moroccan look. Their titles repeat `locales.json`, so change both.
+- `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
 - `site.js`: screenshots, full-size view and the GitHub Releases lookup behind the download button.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
 - `privacy.html`, `delete-account.html`: legal pages, in English.
-- `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. The only pattern is the eight-pointed khatam star.
-- `assets/logo/`, `assets/art/`, `assets/share-card.png`: brand v2 logo, drawings, zellige and link preview.
+- `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.
+- `assets/logo/`, `assets/art/`: brand v2 logo, drawings and patterns.
 - `assets/fonts/`: Rubik, self-hosted, under the SIL Open Font License (`Rubik-OFL.txt`).
-- `assets/screens/<language>/`: screens of the redesigned Flutter app, captured on 24 December 2026 from a browser build connected to local emulators, not from a phone. People, homes and amounts are invented. Darija, Arabic, French and English show a home in Morocco; Turkish and German show homes in Türkiye and Germany.
+- `assets/screens/`: screens of the redesigned Flutter app, captured on 24 December 2026 from a browser build connected to local emulators, not from a phone. People, homes and amounts are invented. `ary` and the `-ma` sets show a home in Morocco, the others a home elsewhere.
+
+## Moroccan look
+
+Zellige, the gas bottle, the teapot and Moroccan examples are for Morocco only. A visitor gets them when the clock is set to Morocco, the browser lists a Moroccan region, the language is Darija, or the link says `?country=ma`. Everyone else gets the general look with the same logo, colors and font. Put new Moroccan art in `.only-morocco` with an `.only-general` partner.
 
 No desktop section or desktop download is included. There is no waitlist or email collection.
 
@@ -27,4 +33,4 @@ Automatic notifications/reminders and trusted account/apartment lifecycle featur
 
 ## Preview and publish
 
-Serve this folder with any static HTTP server to preview. GitHub Pages publishes the root of the main branch. Before updating main, check the six languages, keyboard closing of the screenshot view, the no-release, available and failed-lookup states, share links, and phone and desktop widths.
+Serve this folder with any static HTTP server to preview. GitHub Pages publishes the root of the main branch. Before updating main, check the six languages, both looks, keyboard closing of the screenshot view, the no-release, available and failed-lookup states, share links, and phone and desktop widths.

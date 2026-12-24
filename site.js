@@ -21,7 +21,19 @@
   let activeScreen = null;
 
   const copy = key => i18n.text(key) || fallback[key];
-  const screenUrl = key => `./assets/screens/${i18n.language}/${key}.webp`;
+  // Turkish and German screens always show a home in their own country.
+  const screenSet = () => {
+    const local = RoomlyVisitor.moroccan && ['ar', 'fr', 'en'].includes(i18n.language);
+    return local ? `${i18n.language}-ma` : i18n.language;
+  };
+  const screenUrl = key => `./assets/screens/${screenSet()}/${key}.webp`;
+
+  // Keeps a forced ?country= when moving to the share page.
+  function shareUrl() {
+    const query = new URLSearchParams(location.search);
+    query.set('lang', i18n.language);
+    return `./share.html?${query}`;
+  }
 
   function renderRelease() {
     apkLabel.textContent = copy(releaseState === 'available' ? 'downloadReady' : 'request');
@@ -50,7 +62,7 @@
     const hero = document.querySelector('[data-hero-screen]');
     hero.src = screenUrl('home');
     hero.alt = `Roomly, ${i18n.text('home')}`;
-    document.querySelector('.share-link').href = `./share.html?lang=${i18n.language}`;
+    document.querySelector('.share-link').href = shareUrl();
     if (activeScreen) showScreen(activeScreen);
     renderRelease();
   });
