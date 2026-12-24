@@ -182,7 +182,8 @@ dialog img{width:auto;max-height:calc(100dvh - 130px);margin-inline:auto;border-
 .legal main{max-width:760px;padding-block:48px 80px}
 .legal h1{font-size:clamp(32px,5vw,46px);margin-block-end:20px}
 .legal h2{font-size:24px;margin-block:36px 10px}
-.legal p{margin-block-end:14px}
+.legal p,.legal ul{margin-block-end:14px}
+.legal ul{padding-inline-start:22px;list-style:disc}
 .legal main a{color:var(--cobalt);overflow-wrap:anywhere}
 
 @media(max-width:1020px){

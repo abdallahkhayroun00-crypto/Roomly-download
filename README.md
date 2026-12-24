@@ -13,7 +13,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 - `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
 - `site.js`: screenshots, full-size view and the GitHub Releases lookup behind the download button.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
-- `privacy.html`, `delete-account.html`: legal pages, in English.
+- `privacy.html`, `terms.html`, `delete-account.html`: legal pages, in English. The app and the store listings link to them, so keep the addresses.
 - `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.
 - `assets/logo/`, `assets/art/`: brand v2 logo, drawings and patterns.
 - `assets/fonts/`: Rubik, self-hosted, under the SIL Open Font License (`Rubik-OFL.txt`).
@@ -29,7 +29,7 @@ No desktop section or desktop download is included. There is no waitlist or emai
 
 Do not commit credentials, keystores, private user data or account invitation codes. The website loads nothing from third parties except public release metadata from GitHub, and remembers the chosen language in the visitor's browser. The privacy overview on the landing page is not a complete legal privacy policy. Shared apartment data in the app is subject to member access rights.
 
-Automatic notifications/reminders and trusted account/apartment lifecycle features are unavailable in the Spark private beta, and the website says so. Account and deletion requests go to the organizer.
+Push notifications are unavailable in the Spark private beta, and the website says so. People leave a home and delete their account in the app; email requests go to roomlyapp.team@gmail.com and are done within 30 days.
 
 ## Preview and publish
 
