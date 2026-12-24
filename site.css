@@ -132,7 +132,8 @@ h1 span{display:block}
 .tester p{margin-block-start:8px;color:var(--slate);font-size:16px}
 .tester .gift{margin-block-start:16px;padding:14px 18px;border-radius:18px;background:var(--butter);color:var(--ink);font-weight:700}
 .tester label{display:block;margin-block:18px 6px;font-weight:700;font-size:16px}
-.tester input:not([type=checkbox]){width:100%;min-height:54px;padding:12px 18px;border:2px solid #8D99C6;border-radius:18px;background:#fff;color:var(--ink);font:16px Rubik,system-ui,sans-serif}
+.tester .button:disabled{opacity:.6;cursor:default}
+.tester input:not([type=checkbox],.visually-hidden){width:100%;min-height:54px;padding:12px 18px;border:2px solid #8D99C6;border-radius:18px;background:#fff;color:var(--ink);font:16px Rubik,system-ui,sans-serif}
 [dir=rtl] .tester input[dir=ltr]{text-align:right}
 .tester .hint{font-size:15px}
 .tester .agree{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.5;cursor:pointer}

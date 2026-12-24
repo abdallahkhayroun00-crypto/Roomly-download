@@ -14,7 +14,9 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 - `ma/`, `ma-fr/`, `fr/`, `en/`, `tr/`, `de/`, `ar/`: short links with their own link preview (`assets/share/`) that open the page in that language. Use these in posts and ads. `ma/` and `ma-fr/` always show the Moroccan look. Their titles repeat `locales.json`, so change both.
 - `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
 - `site.js`: screenshots, full-size view and the GitHub Releases lookup behind the download button.
-- `tester.js`: the "I want to test" form (full name, Google account email, consent). It opens the visitor's email app until a Google Form is set at the top of the file. It promises testers who stay 14 days that Roomly, Plus included, stays free for them for life (`testerGift`), so keep a record of who they are. It is hidden once a public APK exists.
+- `tester.js`: the "I want to test" form (full name, Google account email, consent). It sends each request to the web app address set at the top of the file, or opens the visitor's email app while that is empty.
+- `tester-signup/Code.gs`: the Google Apps Script behind the form. It runs in the owner's Google Sheet, adds a row per person and sends the thank-you email. A change here takes effect only after it is pasted there and deployed as a new version.
+- The form promises testers who stay 14 days that Roomly, Plus included, is free for them for life (`testerGift`), so keep a record of who they are. It is hidden once a public APK exists.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
 - `privacy.html`, `delete-account.html`: legal pages, in English.
 - `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.

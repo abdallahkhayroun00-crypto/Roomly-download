@@ -100,11 +100,13 @@
   "testerName": "السمية الكاملة",
   "testerEmail": "الإيميل ديال Google (Gmail)",
   "testerHint": "نفس الإيميل لي خدام بيه فـ Google Play فتيليفونك.",
-  "testerOk": "موافق تخليو سميتي والإيميل ديالي غير باش تعرضو عليا نجرّب Roomly. نقدر نطلب تمسحوهم فأي وقت.",
+  "testerOk": "موافق تخليو سميتي والإيميل ديالي غير للتجربة ديال Roomly والهدية ديالها. نقدر نطلب تمسحوهم فأي وقت.",
   "testerSend": "بغيت نجرّب",
   "testerMail": "حلّينا ليك الإيميل والرسالة مكتوبة. برك على «إرسال» باش توصلنا. إلا ما تحل والو، كتب لينا على support@heyroomly.com.",
-  "testerSent": "كمّل فالصفحة ديال Google لي تحلات: إلا بان ليك التأكيد، راه وصلنا الطلب ديالك.",
-  "testerGift": "جرّب معانا 14 يوم، وRoomly فابور ليك على طول العمر، حتى Plus."
+  "testerSent": "شكرا! وصلنا الطلب ديالك، وغادي نتواصلو معاك من بعد فالإيميل.",
+  "testerGift": "جرّب معانا 14 يوم، وRoomly فابور ليك على طول العمر، حتى Plus.",
+  "testerSending": "كنصيفطو الطلب ديالك…",
+  "testerFailed": "ما وصلناش الطلب. عاود من بعد شوية، ولا كتب لينا على support@heyroomly.com."
  },
  "ar": {
   "title": "Roomly: بيت مرتاح وصحبة باقية",
@@ -210,11 +212,13 @@
   "testerName": "الاسم الكامل",
   "testerEmail": "بريد حساب Google (Gmail)",
   "testerHint": "البريد نفسه الذي تستخدمه في Google Play على هاتفك.",
-  "testerOk": "أوافق على أن تحتفظوا باسمي وبريدي لدعوتي إلى تجربة Roomly فقط. يمكنني طلب حذفهما في أي وقت.",
+  "testerOk": "أوافق على أن تحتفظوا باسمي وبريدي لتجربة Roomly وهديتها فقط. يمكنني طلب حذفهما في أي وقت.",
   "testerSend": "أريد أن أجرّب",
   "testerMail": "فتحنا لك بريدك والرسالة جاهزة. اضغط «إرسال» لتصلنا. إن لم يُفتح شيء، فراسلنا على support@heyroomly.com.",
-  "testerSent": "أكمل في صفحة Google التي فُتحت: إذا ظهر لك التأكيد فقد وصلنا طلبك.",
-  "testerGift": "جرّب معنا 14 يومًا، ويبقى Roomly مجانيًا لك مدى الحياة، حتى Plus."
+  "testerSent": "شكرًا! وصلنا طلبك، وسنتواصل معك لاحقًا عبر البريد.",
+  "testerGift": "جرّب معنا 14 يومًا، ويبقى Roomly مجانيًا لك مدى الحياة، حتى Plus.",
+  "testerSending": "نرسل طلبك…",
+  "testerFailed": "لم يصلنا طلبك. حاول بعد قليل أو راسلنا على support@heyroomly.com."
  },
  "fr": {
   "title": "Roomly : l’appart tranquille, l’amitié intacte",
@@ -321,11 +325,13 @@
   "testerName": "Nom complet",
   "testerEmail": "Adresse de ton compte Google (Gmail)",
   "testerHint": "Celle que tu utilises dans Google Play sur ton téléphone.",
-  "testerOk": "J’accepte que Roomly garde mon nom et mon e-mail, uniquement pour m’inviter au test. Je peux demander leur suppression à tout moment.",
+  "testerOk": "J’accepte que Roomly garde mon nom et mon e-mail, uniquement pour le test et le cadeau qui va avec. Je peux demander leur suppression à tout moment.",
   "testerSend": "Je veux tester",
   "testerMail": "Ton appli e-mail s’ouvre avec le message prêt. Appuie sur « Envoyer » pour qu’il nous arrive. Rien ne s’ouvre ? Écris à support@heyroomly.com.",
-  "testerSent": "Regarde la page Google qui vient de s’ouvrir : si elle confirme, on a bien reçu ta demande.",
-  "testerGift": "Reste 14 jours dans le test et Roomly est gratuit pour toi à vie, même Plus."
+  "testerSent": "Merci ! On a bien reçu ta demande et on te recontactera par e-mail.",
+  "testerGift": "Reste 14 jours dans le test et Roomly est gratuit pour toi à vie, même Plus.",
+  "testerSending": "On envoie ta demande…",
+  "testerFailed": "Ta demande n’est pas passée. Réessaie dans un moment ou écris à support@heyroomly.com."
  },
  "en": {
   "title": "Roomly: peace at home, still friends",
@@ -431,11 +437,13 @@
   "testerName": "Full name",
   "testerEmail": "Google account email (Gmail)",
   "testerHint": "The one you use in Google Play on your phone.",
-  "testerOk": "I agree that Roomly keeps my name and email, only to invite me to the test. I can ask you to delete them at any time.",
+  "testerOk": "I agree that Roomly keeps my name and email, only for the test and the gift that comes with it. I can ask you to delete them at any time.",
   "testerSend": "I want to test",
   "testerMail": "Your email app is opening with the message ready. Press Send so it reaches us. Nothing opened? Write to support@heyroomly.com.",
-  "testerSent": "Check the Google page that just opened: if it shows a confirmation, we got your request.",
-  "testerGift": "Stay in the test for 14 days and Roomly is free for you for life, even Plus."
+  "testerSent": "Thank you! We got your request and will contact you later by email.",
+  "testerGift": "Stay in the test for 14 days and Roomly is free for you for life, even Plus.",
+  "testerSending": "Sending your request…",
+  "testerFailed": "Your request didn’t reach us. Try again in a bit or write to support@heyroomly.com."
  },
  "tr": {
   "title": "Roomly: ev huzurlu, dostluk sağlam",
@@ -538,11 +546,13 @@
   "testerName": "Ad soyad",
   "testerEmail": "Google hesabının e-postası (Gmail)",
   "testerHint": "Telefonunda Google Play’de kullandığın adres.",
-  "testerOk": "Roomly’nin adımı ve e-postamı yalnızca beni denemeye davet etmek için saklamasını kabul ediyorum. İstediğim zaman silinmesini isteyebilirim.",
+  "testerOk": "Roomly’nin adımı ve e-postamı yalnızca deneme ve hediyesi için saklamasını kabul ediyorum. İstediğim zaman silinmesini isteyebilirim.",
   "testerSend": "Denemek istiyorum",
   "testerMail": "E-posta uygulaman hazır mesajla açılıyor. Bize ulaşması için Gönder’e bas. Bir şey açılmadıysa support@heyroomly.com adresine yaz.",
-  "testerSent": "Açılan Google sayfasına bak: onay görüyorsan isteğin bize ulaştı.",
-  "testerGift": "Denemede 14 gün kal, Roomly sana ömür boyu ücretsiz olsun, Plus bile."
+  "testerSent": "Teşekkürler! İsteğin bize ulaştı, daha sonra sana e-postayla yazacağız.",
+  "testerGift": "Denemede 14 gün kal, Roomly sana ömür boyu ücretsiz olsun, Plus bile.",
+  "testerSending": "İsteğin gönderiliyor…",
+  "testerFailed": "İsteğin bize ulaşmadı. Biraz sonra tekrar dene ya da support@heyroomly.com adresine yaz."
  },
  "de": {
   "title": "Roomly: Ruhe in der WG, und alle noch Freunde",
@@ -645,10 +655,12 @@
   "testerName": "Vor- und Nachname",
   "testerEmail": "E-Mail deines Google-Kontos (Gmail)",
   "testerHint": "Die Adresse, die du auf dem Handy bei Google Play nutzt.",
-  "testerOk": "Ich bin einverstanden, dass Roomly meinen Namen und meine E-Mail speichert, nur um mich zum Test einzuladen. Ich kann sie jederzeit löschen lassen.",
+  "testerOk": "Ich bin einverstanden, dass Roomly meinen Namen und meine E-Mail speichert, nur für den Test und das Geschenk dazu. Ich kann sie jederzeit löschen lassen.",
   "testerSend": "Ich will testen",
   "testerMail": "Deine Mail-App öffnet sich mit der fertigen Nachricht. Tippe auf „Senden“, damit sie bei uns ankommt. Nichts passiert? Schreib an support@heyroomly.com.",
-  "testerSent": "Schau auf die Google-Seite, die sich geöffnet hat: Siehst du dort eine Bestätigung, ist deine Anfrage bei uns.",
-  "testerGift": "Bleib 14 Tage im Test, dann ist Roomly für dich ein Leben lang kostenlos, sogar Plus."
+  "testerSent": "Danke! Deine Anfrage ist da, wir melden uns später per E-Mail.",
+  "testerGift": "Bleib 14 Tage im Test, dann ist Roomly für dich ein Leben lang kostenlos, sogar Plus.",
+  "testerSending": "Deine Anfrage wird gesendet…",
+  "testerFailed": "Deine Anfrage kam nicht an. Versuch’s gleich noch mal oder schreib an support@heyroomly.com."
  }
 }
