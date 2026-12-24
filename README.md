@@ -1,6 +1,8 @@
 # Roomly for Android
 
-Public GitHub Pages website: https://abdallahkhayroun00-crypto.github.io/Roomly-download/
+Public website: https://heyroomly.com/
+
+GitHub Pages serves it. The `CNAME` file holds the domain, so do not delete or rename it. The old address, https://abdallahkhayroun00-crypto.github.io/Roomly-download/, redirects here. Printed QR codes open `ma/` and `ma-fr/` through it, so keep those folders and the repository name.
 
 The app is currently an Android private beta. Invited testers receive the APK from the organizer; this repository has no public APK release yet. The website only offers a download when an APK is actually present in this repository's GitHub Releases. If the lookup fails, the email contact stays available.
 
@@ -29,7 +31,7 @@ No desktop section or desktop download is included. There is no waitlist or emai
 
 Do not commit credentials, keystores, private user data or account invitation codes. The website loads nothing from third parties except public release metadata from GitHub, and remembers the chosen language in the visitor's browser. The privacy overview on the landing page is not a complete legal privacy policy. Shared apartment data in the app is subject to member access rights.
 
-Push notifications are unavailable in the Spark private beta, and the website says so. People leave a home and delete their account in the app; email requests go to roomlyapp.team@gmail.com and are done within 30 days.
+Push notifications are unavailable in the Spark private beta, and the website says so. People leave a home and delete their account in the app; email requests go to support@heyroomly.com and are done within 30 days.
 
 ## Preview and publish
 
