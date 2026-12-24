@@ -19,7 +19,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 - `tester-signup/Code.gs`: the Google Apps Script behind the form. It runs in the owner's Google Sheet, adds a row per person and sends the thank-you email. A change here takes effect only after it is pasted there and deployed as a new version.
 - The form promises testers who stay 14 days that Roomly, Plus included, is free for them for life (`testerGift`), so keep a record of who they are. It is hidden once a public APK exists.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
-- `privacy.html`, `delete-account.html`: legal pages. The English text in the page is the reference and shows when the page is opened directly, for example by an app store reviewer.
+- `privacy.html`, `terms.html`, `delete-account.html`: legal pages. The app and the store listings link to them, so keep the addresses. The English text in the page is the reference and shows when the page is opened directly, for example by an app store reviewer.
 - `legal/`, `legal.js`: the same pages in the other five languages. When the English text changes, change all five files too.
 - `site.css`: brand v2 colors and layout. Cobalt is money, coral is chores, butter is what the home needs. Patterns: zellige in Morocco, the pieces of the mark elsewhere.
 - `assets/logo/`, `assets/art/`: brand v2 logo, drawings and patterns.
@@ -36,7 +36,7 @@ No desktop section or desktop download is included. The only personal details th
 
 Do not commit credentials, keystores, private user data or account invitation codes. The website loads nothing from third parties except public release metadata from GitHub, and remembers the chosen language in the visitor's browser. The privacy overview on the landing page is not a complete legal privacy policy. Shared apartment data in the app is subject to member access rights.
 
-Automatic notifications/reminders and trusted account/apartment lifecycle features are unavailable in the Spark private beta, and the website says so. Account and deletion requests go to the organizer.
+Push notifications are unavailable in the Spark private beta, and the website says so. People leave a home and delete their account in the app; email requests go to support@heyroomly.com and are done within 30 days.
 
 ## Preview and publish
 
