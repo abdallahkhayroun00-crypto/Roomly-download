@@ -177,7 +177,7 @@ function signUp(input) {
   let sent = 'no';
   try {
     if (MailApp.getRemainingDailyQuota() > MAIL_RESERVE) {
-      sendThanks(name, email, language);
+      sendThanks(name, email, language, input.look === 'morocco');
       sent = 'yes';
     }
   } catch (error) {
@@ -187,8 +187,10 @@ function signUp(input) {
   return {ok: true};
 }
 
-function sendThanks(name, email, language) {
+function sendThanks(name, email, language, fromMorocco) {
   const mail = MAILS[language];
+  // As on the website: zellige for Darija and for visitors from Morocco. Turkish and German have no Moroccan pictures.
+  const moroccan = language === 'ary' || (fromMorocco && ['ar', 'fr', 'en'].includes(language));
   const rtl = ['ary', 'ar'].includes(language);
   // Letters only, so nobody can use the form to send their own text or links to someone else.
   const word = name.split(' ')[0];
@@ -205,7 +207,7 @@ function sendThanks(name, email, language) {
     subject: mail.subject,
     // For mail apps that show text only. The invisible marks keep each Arabic line right to left.
     body: `${lines.map(line => (rtl ? `\u2067${line}\u2069` : line)).join('\n\n')}\n\n${SITE}${mail.page}`,
-    htmlBody: thanksHtml(mail, hello, language, rtl),
+    htmlBody: thanksHtml(mail, hello, language, rtl, moroccan),
   });
 }
 
@@ -213,18 +215,23 @@ function sendThanks(name, email, language) {
  * Mail apps ignore style sheets and modern layout, so this is tables with a style on every element.
  * The pictures are in assets/email/ on heyroomly.com. All the text stays readable when they are blocked.
  */
-function thanksHtml(mail, hello, language, rtl) {
+function thanksHtml(mail, hello, language, rtl, moroccan) {
   const dir = rtl ? 'rtl' : 'ltr';
   const side = rtl ? 'right' : 'left';
   const font = 'font-family:Rubik,Tahoma,Arial,sans-serif';
   const table = 'role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"';
-  const link = `${SITE}${mail.page}`;
+  const link = `${SITE}${moroccan && language === 'fr' ? 'ma-fr/' : mail.page}`;
+  const images = `${SITE}assets/email`;
+  const hero = `${images}/hero-${language}${moroccan ? '-ma.png' : '.jpg'}`;
+  const sky = moroccan ? `background="${images}/stars.png"` : '';
+  const skyStyle = moroccan ? `background:#2446D8 url(${images}/stars.png) center top` : 'background:#2446D8';
+  const band = color => (moroccan ? `<tr><td style="font-size:0;line-height:0"><img src="${images}/zellige-${color}.png" width="600" alt="" style="display:block;border:0;width:100%;height:auto"></td></tr>` : '');
   const steps = [
     ['#2446D8', '#FFFFFF', mail.step1, mail.step1p],
     ['#FF6B57', '#121A3A', mail.step2, mail.step2p],
     ['#FFC93C', '#121A3A', mail.step3, mail.step3p],
   ].map(([background, color, title, text], index) => `<tr>
-<td width="56" valign="top" style="padding:0 0 26px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="56" height="56" align="center" bgcolor="${background}" style="width:56px;height:56px;border-radius:16px;background:${background};color:${color};${font};font-size:24px;font-weight:bold">${index + 1}</td></tr></table></td>
+<td width="${moroccan ? 72 : 56}" valign="top" style="padding:0 0 26px">${moroccan ? `<img src="${images}/step-${index + 1}.png" width="72" height="72" alt="${index + 1}" style="display:block;border:0;width:72px;height:72px">` : `<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="56" height="56" align="center" bgcolor="${background}" style="width:56px;height:56px;border-radius:16px;background:${background};color:${color};${font};font-size:24px;font-weight:bold">${index + 1}</td></tr></table>`}</td>
 <td dir="${dir}" align="${side}" valign="top" style="padding:2px 18px 26px;${font};text-align:${side};color:#121A3A"><b style="font-size:19px;line-height:1.4">${title}</b><br><span style="font-size:16px;line-height:1.6;color:#55607F">${text}</span></td></tr>`).join('');
 
   return `<!doctype html><html lang="${language}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -233,17 +240,20 @@ function thanksHtml(mail, hello, language, rtl) {
 <table ${table} bgcolor="#EFF2FA" style="background:#EFF2FA"><tr><td align="center">
 <table dir="${dir}" ${table} style="max-width:600px;background:#FFFFFF">
 
-<tr><td align="center" bgcolor="#2446D8" style="padding:34px 24px 0;background:#2446D8">
-<a href="${link}" style="color:#FFFFFF;text-decoration:none;${font};font-size:26px;font-weight:bold"><img src="${SITE}assets/email/logo.png" width="150" alt="Roomly" style="display:block;border:0;width:150px;height:auto"></a></td></tr>
-<tr><td dir="${dir}" align="center" bgcolor="#2446D8" style="padding:34px 28px 34px;background:#2446D8;text-align:center;color:#FFFFFF;${font}">
+${band('cobalt')}
+<tr><td align="center" bgcolor="#2446D8" ${sky} style="padding:0;${skyStyle}"><table ${table}>
+<tr><td align="center" style="padding:34px 24px 0">
+<a href="${link}" style="color:#FFFFFF;text-decoration:none;${font};font-size:26px;font-weight:bold"><img src="${images}/logo.png" width="150" alt="Roomly" style="display:block;border:0;width:150px;height:auto"></a></td></tr>
+<tr><td dir="${dir}" align="center" style="padding:34px 28px 34px;text-align:center;color:#FFFFFF;${font}">
 <p dir="${dir}" style="margin:0 0 10px;color:#FFC93C;font-size:18px;font-weight:bold;text-align:center">${hello}</p>
 <h1 dir="${dir}" style="margin:0 0 18px;color:#FFFFFF;font-size:42px;line-height:1.2;font-weight:bold;text-align:center">${mail.title}</h1>
 <p dir="${dir}" style="margin:0 0 28px;color:#FFFFFF;font-size:18px;line-height:1.6;text-align:center">${mail.text}</p>
 <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#FFFFFF" style="border-radius:30px;background:#FFFFFF"><a href="${link}" style="display:inline-block;padding:17px 42px;color:#2446D8;text-decoration:none;${font};font-size:18px;font-weight:bold">${mail.button}</a></td></tr></table></td></tr>
-<tr><td bgcolor="#2446D8" style="background:#2446D8;font-size:0;line-height:0"><img src="${SITE}assets/email/hero-${language}.jpg" width="600" alt="" style="display:block;border:0;width:100%;height:auto"></td></tr>
+<tr><td style="font-size:0;line-height:0"><img src="${hero}" width="600" alt="" style="display:block;border:0;width:100%;height:auto"></td></tr>
+</table></td></tr>
 
 <tr><td dir="${dir}" align="center" bgcolor="#FFC93C" style="padding:40px 28px 42px;background:#FFC93C;text-align:center;color:#121A3A;${font}">
-<div style="font-size:104px;line-height:1;font-weight:bold">14</div>
+${moroccan ? `<img src="${images}/star-14.png" width="190" height="190" alt="14" style="display:block;margin:0 auto 12px;border:0;width:190px;height:190px;font-size:104px;font-weight:bold">` : '<div style="font-size:104px;line-height:1;font-weight:bold">14</div>'}
 <div dir="${dir}" style="margin:2px 0 14px;font-size:24px;line-height:1.4;font-weight:bold">${mail.days}</div>
 <div dir="${dir}" style="font-size:22px;line-height:1.5;font-weight:bold">${mail.gift}</div></td></tr>
 
@@ -251,16 +261,17 @@ function thanksHtml(mail, hello, language, rtl) {
 <h2 dir="${dir}" style="margin:0 0 28px;color:#121A3A;${font};font-size:28px;line-height:1.3;text-align:${side}">${mail.next}</h2>
 <table dir="${dir}" ${table}>${steps}</table></td></tr>
 
+${band('ink')}
 <tr><td dir="${dir}" align="center" bgcolor="#121A3A" style="padding:36px 28px 40px;background:#121A3A;text-align:center;color:#D5DBF0;${font}">
-<img src="${SITE}assets/email/logo.png" width="110" alt="Roomly" style="display:block;margin:0 auto 20px;border:0;width:110px;height:auto">
+<img src="${images}/logo.png" width="110" alt="Roomly" style="display:block;margin:0 auto 20px;border:0;width:110px;height:auto">
 <p dir="${dir}" style="margin:0 0 16px;color:#D5DBF0;font-size:14px;line-height:1.7;text-align:center">${mail.note}</p>
 <p dir="${dir}" style="margin:0;font-size:14px;text-align:center"><a href="${link}" style="color:#FFFFFF">heyroomly.com</a> &nbsp;·&nbsp; <a href="${SITE}privacy.html" style="color:#FFFFFF">${mail.privacy}</a></p></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
-/** Choose this one next to "Run" to send yourself every version of the email. Adds nothing to the sheet. */
-function previewEmails() {
-  Object.keys(MAILS).forEach(language => sendThanks('Roomly', REPLY_TO, language));
+/** Choose this one next to "Run" to send yourself the Darija email. Adds nothing to the sheet. */
+function previewEmail() {
+  sendThanks('Abdallah', REPLY_TO, 'ary', true);
 }
 
 function reply(result) {
