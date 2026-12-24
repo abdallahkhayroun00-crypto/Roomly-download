@@ -16,18 +16,15 @@ const RoomlyVisitor = (() => {
   }
   const morocco = inMorocco();
 
-  // Order: ?lang= in the link, the visitor's last choice, then the browser languages.
+  // Order: ?lang= in the link, the visitor's last choice, then Darija.
+  // The browser language is not used: the short links (/fr/, /tr/...) open the other languages.
   function detectLanguage() {
     const asked = params.get('lang');
     if (languages.includes(asked)) return asked;
     let saved = null;
     try { saved = localStorage.getItem('roomly-language'); } catch { /* private mode */ }
     if (languages.includes(saved)) return saved;
-    for (const [base] of browser) {
-      if (base === 'ary' || (base === 'ar' && morocco)) return 'ary';
-      if (languages.includes(base)) return base;
-    }
-    return morocco ? 'ary' : 'en';
+    return 'ary';
   }
 
   // The Moroccan look is for Morocco and for Darija speakers anywhere. Everyone else gets the general one.
