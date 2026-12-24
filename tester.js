@@ -37,6 +37,7 @@
         signal: controller.signal,
         body: new URLSearchParams({
           name: name.value, email: email.value, website: website.value, language: i18n.language, agreed: 'yes',
+          look: RoomlyVisitor.moroccan ? 'morocco' : 'general',
         }),
       });
       const result = await response.json();
