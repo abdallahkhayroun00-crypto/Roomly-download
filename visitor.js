@@ -2,8 +2,8 @@
 const RoomlyVisitor = (() => {
   'use strict';
   const languages = ['ary', 'ar', 'fr', 'en', 'tr', 'de'];
-  // The languages visitors can see. For now only Darija; to bring the others back, use `languages` here.
-  const shown = ['ary'];
+  // The languages visitors can see. To show Darija only, use ['ary'] here.
+  const shown = languages;
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
   const browser = (navigator.languages?.length ? navigator.languages : [navigator.language || ''])

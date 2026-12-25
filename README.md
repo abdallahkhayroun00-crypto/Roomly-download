@@ -9,7 +9,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 ## Website
 
 - `index.html`: landing page. Its text is written in Darija, so it stays readable and gets a Moroccan link preview even without JavaScript.
-- `visitor.js`: runs first and picks the language (link, last choice, then Darija) and the look. Since 25 December 2026 the site shows Darija only: the `shown` list hides the language menu and the other languages, and their short links open Darija. The translations stay in the repository; add languages to `shown` to bring them back. The legal pages still answer to `?lang=`.
+- `visitor.js`: runs first and picks the language (link, last choice, then Darija) and the look. Its `shown` list holds the languages visitors can see: a language left out opens in Darija instead, and the language menu disappears when only one is left. The legal pages always answer to `?lang=`.
 - `i18n.js`: loads `locales.json` and fills the page.
 - `ma/`, `ma-fr/`, `fr/`, `en/`, `tr/`, `de/`, `ar/`: short links with their own link preview (`assets/share/`) that open the page in that language. Use these in posts and ads. `ma/` and `ma-fr/` always show the Moroccan look. Their titles repeat `locales.json`, so change both.
 - `locales.json`: Darija (`ary`), Arabic, French, English, Turkish and German. Every language must have the same keys. Write each one the way roommates talk, not as a literal translation. A key ending in `_general` replaces its line outside Morocco. Darija and Arabic are RTL.
