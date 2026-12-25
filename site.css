@@ -76,6 +76,7 @@ main :focus-visible{outline-color:var(--cobalt)}
 .header nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .language select{min-height:44px;padding:8px 18px;border:2px solid #7C91EE;border-radius:22px;background:transparent;color:#fff;font:500 16px Rubik,system-ui,sans-serif;cursor:pointer}
 .language option{color:var(--ink);background:#fff}
+.one-language .language{display:none}
 
 .hero-band{background:var(--cobalt) url(./assets/art/stars-cobalt.svg) center top/92px;color:#fff;overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1.100fr) minmax(0,.900fr);gap:40px;align-items:center}
