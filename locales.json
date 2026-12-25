@@ -104,7 +104,7 @@
   "testerSend": "بغيت نجرّب",
   "testerMail": "حلّينا ليك الإيميل والرسالة مكتوبة. برك على «إرسال» باش توصلنا. إلا ما تحل والو، كتب لينا على support@heyroomly.com.",
   "testerSent": "شكرا! وصلنا الطلب ديالك، وغادي نتواصلو معاك من بعد فالإيميل.",
-  "testerGift": "جرّب معانا 14 يوم، وRoomly فابور ليك على طول العمر، حتى Plus.",
+  "testerGift": "غير لـ 20 دار: جرّبو 14 يوم نتا وصحاب الدار، وRoomly فابور ليكم كاملين على طول العمر، حتى Plus، وبلا إشهارات.",
   "testerSending": "كنصيفطو الطلب ديالك…",
   "testerFailed": "ما وصلناش الطلب. عاود من بعد شوية، ولا كتب لينا على support@heyroomly.com."
  },
@@ -216,7 +216,7 @@
   "testerSend": "أريد أن أجرّب",
   "testerMail": "فتحنا لك بريدك والرسالة جاهزة. اضغط «إرسال» لتصلنا. إن لم يُفتح شيء، فراسلنا على support@heyroomly.com.",
   "testerSent": "شكرًا! وصلنا طلبك، وسنتواصل معك لاحقًا عبر البريد.",
-  "testerGift": "جرّب معنا 14 يومًا، ويبقى Roomly مجانيًا لك مدى الحياة، حتى Plus.",
+  "testerGift": "لعشرين شقة فقط: جرّبه 14 يومًا مع رفاق السكن، ويبقى Roomly مجانيًا لكم جميعًا مدى الحياة، حتى Plus، وبلا إعلانات.",
   "testerSending": "نرسل طلبك…",
   "testerFailed": "لم يصلنا طلبك. حاول بعد قليل أو راسلنا على support@heyroomly.com."
  },
@@ -329,7 +329,7 @@
   "testerSend": "Je veux tester",
   "testerMail": "Ton appli e-mail s’ouvre avec le message prêt. Appuie sur « Envoyer » pour qu’il nous arrive. Rien ne s’ouvre ? Écris à support@heyroomly.com.",
   "testerSent": "Merci ! On a bien reçu ta demande et on te recontactera par e-mail.",
-  "testerGift": "Reste 14 jours dans le test et Roomly est gratuit pour toi à vie, même Plus.",
+  "testerGift": "20 apparts seulement : testez 14 jours entre colocs et Roomly est gratuit pour vous tous à vie, même Plus, et sans pub.",
   "testerSending": "On envoie ta demande…",
   "testerFailed": "Ta demande n’est pas passée. Réessaie dans un moment ou écris à support@heyroomly.com."
  },
@@ -441,7 +441,7 @@
   "testerSend": "I want to test",
   "testerMail": "Your email app is opening with the message ready. Press Send so it reaches us. Nothing opened? Write to support@heyroomly.com.",
   "testerSent": "Thank you! We got your request and will contact you later by email.",
-  "testerGift": "Stay in the test for 14 days and Roomly is free for you for life, even Plus.",
+  "testerGift": "Only 20 homes: test for 14 days with your roommates and Roomly is free for all of you for life, even Plus, with no ads.",
   "testerSending": "Sending your request…",
   "testerFailed": "Your request didn’t reach us. Try again in a bit or write to support@heyroomly.com."
  },
@@ -550,7 +550,7 @@
   "testerSend": "Denemek istiyorum",
   "testerMail": "E-posta uygulaman hazır mesajla açılıyor. Bize ulaşması için Gönder’e bas. Bir şey açılmadıysa support@heyroomly.com adresine yaz.",
   "testerSent": "Teşekkürler! İsteğin bize ulaştı, daha sonra sana e-postayla yazacağız.",
-  "testerGift": "Denemede 14 gün kal, Roomly sana ömür boyu ücretsiz olsun, Plus bile.",
+  "testerGift": "Sadece 20 ev: ev arkadaşlarınla 14 gün deneyin, Roomly hepinize ömür boyu ücretsiz ve reklamsız olsun, Plus bile.",
   "testerSending": "İsteğin gönderiliyor…",
   "testerFailed": "İsteğin bize ulaşmadı. Biraz sonra tekrar dene ya da support@heyroomly.com adresine yaz."
  },
@@ -659,7 +659,7 @@
   "testerSend": "Ich will testen",
   "testerMail": "Deine Mail-App öffnet sich mit der fertigen Nachricht. Tippe auf „Senden“, damit sie bei uns ankommt. Nichts passiert? Schreib an support@heyroomly.com.",
   "testerSent": "Danke! Deine Anfrage ist da, wir melden uns später per E-Mail.",
-  "testerGift": "Bleib 14 Tage im Test, dann ist Roomly für dich ein Leben lang kostenlos, sogar Plus.",
+  "testerGift": "Nur 20 WGs: Testet Roomly 14 Tage zusammen, dann ist es für euch alle ein Leben lang kostenlos, sogar Plus, und ohne Werbung.",
   "testerSending": "Deine Anfrage wird gesendet…",
   "testerFailed": "Deine Anfrage kam nicht an. Versuch’s gleich noch mal oder schreib an support@heyroomly.com."
  }
