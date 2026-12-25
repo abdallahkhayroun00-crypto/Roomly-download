@@ -18,6 +18,7 @@ The app is currently an Android private beta. Invited testers receive the APK fr
 - `assets/email/`: pictures for the tester thank-you email. Emails already sent load them from here, so do not rename or delete them.
 - `tester-signup/Code.gs`: the Google Apps Script behind the form. It runs in the owner's Google Sheet, adds a row per person and sends the thank-you email. A change here takes effect only after it is pasted there and deployed as a new version.
 - The form promises testers who stay 14 days that Roomly, Plus included, is free for them for life (`testerGift`), so keep a record of who they are. It is hidden once a public APK exists.
+- Footer social links (`.social` in `index.html`): official accounts only. The Moroccan look shows the Morocco account, Turkish shows the Türkiye one, other languages show both. The rule is in `site.css`.
 - `share.html`, `share.js`: share the public website link, in the visitor's language.
 - `privacy.html`, `delete-account.html`: legal pages. The English text in the page is the reference and shows when the page is opened directly, for example by an app store reviewer.
 - `legal/`, `legal.js`: the same pages in the other five languages. When the English text changes, change all five files too.
