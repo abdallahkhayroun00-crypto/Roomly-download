@@ -200,13 +200,13 @@ function sendThanks(name, email, language, fromMorocco) {
     hello, mail.title, mail.text, `14 ${mail.days} ${mail.gift}`, mail.next,
     `${mail.step1}: ${mail.step1p}`, `${mail.step2}: ${mail.step2p}`, `${mail.step3}: ${mail.step3p}`, mail.note,
   ];
-  MailApp.sendEmail({
-    to: email,
+  // GmailApp, not MailApp: it leaves through the support mailbox like an email written by hand.
+  // MailApp uses Google's bulk sender, and its first messages from this new domain did not reach the inbox.
+  // For mail apps that show text only. The invisible marks keep each Arabic line right to left.
+  const plain = lines.map(line => (rtl ? `\u2067${line}\u2069` : line)).join('\n\n');
+  GmailApp.sendEmail(email, mail.subject, `${plain}\n\n${SITE}${mail.page}`, {
     name: 'Roomly',
     replyTo: REPLY_TO,
-    subject: mail.subject,
-    // For mail apps that show text only. The invisible marks keep each Arabic line right to left.
-    body: `${lines.map(line => (rtl ? `\u2067${line}\u2069` : line)).join('\n\n')}\n\n${SITE}${mail.page}`,
     htmlBody: thanksHtml(mail, hello, language, rtl, moroccan),
   });
 }
@@ -263,7 +263,7 @@ ${moroccan ? `<img src="${images}/star-14.png" width="190" height="190" alt="14"
 
 ${band('ink')}
 <tr><td dir="${dir}" align="center" bgcolor="#121A3A" style="padding:36px 28px 40px;background:#121A3A;text-align:center;color:#D5DBF0;${font}">
-<img src="${images}/logo.png" width="110" alt="Roomly" style="display:block;margin:0 auto 20px;border:0;width:110px;height:auto">
+<img src="${SITE}assets/logo/roomly-app-icon-180.png" width="60" height="60" alt="Roomly" style="display:block;margin:0 auto 20px;border:0;border-radius:14px;width:60px;height:60px">
 <p dir="${dir}" style="margin:0 0 16px;color:#D5DBF0;font-size:14px;line-height:1.7;text-align:center">${mail.note}</p>
 <p dir="${dir}" style="margin:0;font-size:14px;text-align:center"><a href="${link}" style="color:#FFFFFF">heyroomly.com</a> &nbsp;·&nbsp; <a href="${SITE}privacy.html" style="color:#FFFFFF">${mail.privacy}</a></p></td></tr>
 </table></td></tr></table></body></html>`;
