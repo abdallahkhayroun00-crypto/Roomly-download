@@ -170,9 +170,10 @@ details p{padding-block-end:22px;color:var(--slate);max-width:60ch}
 .footer .shell{display:flex;flex-direction:column;align-items:center;gap:20px;padding-block:56px}
 .footer p{font-weight:700;font-size:22px}
 .footer .caption{font-weight:400;font-size:15px;color:#DCE3FF}
-.social{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px}
-.social a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:600;font-size:16px;text-decoration:none}
-.social a:hover{text-decoration:underline}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px}
+.social div{display:flex;align-items:center;font-weight:600;font-size:16px}
+.social a{display:grid;place-items:center;width:44px;height:44px}
+.social a:hover{opacity:.8}
 [data-look=morocco] .social-tr,[data-look=general]:lang(tr) .social-ma{display:none}
 
 dialog{width:min(420px,100% - 32px);max-height:calc(100dvh - 32px);padding:18px;border:0;border-radius:32px;background:#fff;color:var(--ink)}
