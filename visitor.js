@@ -2,6 +2,8 @@
 const RoomlyVisitor = (() => {
   'use strict';
   const languages = ['ary', 'ar', 'fr', 'en', 'tr', 'de'];
+  // The languages visitors can see. For now only Darija; to bring the others back, use `languages` here.
+  const shown = ['ary'];
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
   const browser = (navigator.languages?.length ? navigator.languages : [navigator.language || ''])
@@ -16,15 +18,16 @@ const RoomlyVisitor = (() => {
   }
   const morocco = inMorocco();
 
-  // Order: ?lang= in the link, the visitor's last choice, then Darija.
+  // Order: ?lang= in the link, the visitor's last choice, then Darija. Hidden languages open in Darija.
   // The legal pages set data-default="en": app stores open them directly and need the reference version.
+  // They also keep every ?lang= link working, because the app and the stores may point to one.
   // The browser language is not used: the short links (/fr/, /tr/...) open the other languages.
   function detectLanguage() {
     const asked = params.get('lang');
-    if (languages.includes(asked)) return asked;
+    if ((root.dataset.default ? languages : shown).includes(asked)) return asked;
     let saved = null;
     try { saved = localStorage.getItem('roomly-language'); } catch { /* private mode */ }
-    if (languages.includes(saved)) return saved;
+    if (shown.includes(saved)) return saved;
     return root.dataset.default || 'ary';
   }
 
@@ -35,6 +38,8 @@ const RoomlyVisitor = (() => {
 
   const language = detectLanguage();
   setLook(language);
+  // No language menu when there is nothing to choose.
+  root.classList.toggle('one-language', shown.length < 2);
   // Darija is written in the page. Hide the text for a moment only, until the chosen language is in place.
   root.classList.add('loading');
   setTimeout(() => root.classList.remove('loading'), 1500);
