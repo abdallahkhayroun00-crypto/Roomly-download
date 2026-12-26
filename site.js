@@ -70,6 +70,8 @@
     hero.src = screenUrl('home');
     hero.alt = `Roomly, ${i18n.text('home')}`;
     document.querySelector('.share-link').href = shareUrl();
+    const downloadPage = document.querySelector('[data-download-page]');
+    if (downloadPage) { const query = new URLSearchParams(location.search); query.set('lang', i18n.language); downloadPage.href = './download/?' + query; }
     if (activeScreen) showScreen(activeScreen);
     renderRelease();
   });
