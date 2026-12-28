@@ -4,7 +4,7 @@ Public website: https://heyroomly.com/
 
 GitHub Pages serves it. The `CNAME` file holds the domain, so do not delete or rename it. The old address, https://abdallahkhayroun00-crypto.github.io/Roomly-download/, redirects here. Printed QR codes open `ma/` and `ma-fr/` through it, so keep those folders and the repository name.
 
-The app is currently an Android private beta. Invited testers receive the APK from the organizer; this repository has no public APK release yet. The website only offers a download when an APK is actually present in this repository's GitHub Releases. If the lookup fails, the email contact stays available.
+The direct APK is an open beta: anyone can download it from https://heyroomly.com/ or from this repository's GitHub Releases, and the website offers that download when an APK is present in the releases. Google Play is separate: it is a closed, invite-only test, so the Play listing is not public and its link only works for invited testers. Keep those two paths clearly separated in the website copy — open APK beta for everyone, Google Play by invitation only. If the release lookup fails, the email contact stays available.
 
 ## Website
 
