@@ -51,7 +51,7 @@ const RoomlyI18n = (() => {
     render();
   });
 
-  getJson('./locales.json').then(data => {
+  getJson('./locales.json?v=20261229').then(data => {
     if (!languages.every(lang => data[lang] && typeof data[lang].hero1 === 'string')) throw new Error('Invalid translations');
     locales = data;
     render();
