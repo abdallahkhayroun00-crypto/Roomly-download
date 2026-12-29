@@ -40,6 +40,21 @@ const RoomlyVisitor = (() => {
   setLook(language);
   root.lang = language;
   root.dir = language === 'ary' || language === 'ar' ? 'rtl' : 'ltr';
+  // Set the tab title in the chosen language right away, so the Darija title
+  // written in the page never flashes for other languages. The page scripts
+  // set the same title again once translations load.
+  const pageTitles = {
+    home: {ary: 'Roomly: الدار هانية، والصحبة باقية', ar: 'Roomly: بيت مرتاح وصحبة باقية', fr: 'Roomly\u00a0: l’appart tranquille, l’amitié intacte', en: 'Roomly: peace at home, still friends', tr: 'Roomly: ev huzurlu, dostluk sağlam', de: 'Roomly: Ruhe in der WG, und alle noch Freunde'},
+    share: {ary: 'صيفط Roomly للكولوك ديالك', ar: 'أرسل Roomly إلى شركاء السكن', fr: 'Envoie Roomly à tes colocs', en: 'Send Roomly to your roommates', tr: 'Roomly’yi ev arkadaşlarına gönder', de: 'Schick Roomly an deine WG'},
+    download: {ary: 'Roomly — تحميل التطبيق', ar: 'Roomly — تنزيل التطبيق', fr: 'Roomly — Télécharger l’application', en: 'Roomly — Download the app', tr: 'Roomly — Uygulamayı indir', de: 'Roomly — App herunterladen'},
+    privacy: {ary: 'سياسة الخصوصية ديال Roomly', ar: 'سياسة الخصوصية في Roomly', fr: 'Politique de confidentialité de Roomly', en: 'Roomly Privacy Policy', tr: 'Roomly Gizlilik Politikası', de: 'Datenschutzerklärung von Roomly'},
+    'delete-account': {ary: 'طلب مسح الحساب ديالك فـ Roomly', ar: 'طلب حذف حسابك في Roomly', fr: 'Demander la suppression de ton compte Roomly', en: 'Request deletion of your Roomly account', tr: 'Roomly hesabının silinmesini iste', de: 'Löschung deines Roomly-Kontos anfragen'},
+  };
+  const page = location.pathname.includes('/download') ? 'download'
+    : location.pathname.endsWith('share.html') ? 'share'
+    : location.pathname.endsWith('privacy.html') ? 'privacy'
+    : location.pathname.endsWith('delete-account.html') ? 'delete-account' : 'home';
+  document.title = pageTitles[page][language] || pageTitles[page].ary;
   // No language menu when there is nothing to choose.
   root.classList.toggle('one-language', shown.length < 2);
   // Darija is written in the page. Keep the text hidden until i18n/legal renders the chosen
