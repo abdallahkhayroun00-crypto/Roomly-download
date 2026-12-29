@@ -38,11 +38,15 @@ const RoomlyVisitor = (() => {
 
   const language = detectLanguage();
   setLook(language);
+  root.lang = language;
+  root.dir = language === 'ary' || language === 'ar' ? 'rtl' : 'ltr';
   // No language menu when there is nothing to choose.
   root.classList.toggle('one-language', shown.length < 2);
-  // Darija is written in the page. Hide the text for a moment only, until the chosen language is in place.
+  // Darija is written in the page. Keep the text hidden until i18n/legal renders the chosen
+  // language (they remove 'loading' on success and failure); this timeout is only a failsafe
+  // in case those scripts never run.
   root.classList.add('loading');
-  setTimeout(() => root.classList.remove('loading'), 1500);
+  setTimeout(() => root.classList.remove('loading'), 10000);
 
   return {languages, language, setLook, get moroccan() { return root.dataset.look === 'morocco'; }};
 })();
